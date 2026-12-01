@@ -452,7 +452,7 @@
       <p class="context">Build meals and snacks around the day ahead, with room for growth and recovery.</p>
       <div class="option-list" id="planOptions" role="group" aria-labelledby="s2h">
         <button type="button" class="option" data-val="tournament" aria-pressed="false"><span class="tick"></span><span>Tournament weekend<small>Food, fluids, and packing for competition across the weekend.</small></span></button>
-        <button type="button" class="option" data-val="game" aria-pressed="false"><span class="tick"></span><span>Game day<small>A plan for before, during, and after your game, match, meet, or event.</small></span></button>
+        <button type="button" class="option" data-val="game" aria-pressed="false"><span class="tick"></span><span><span id="gameDayLbl">Game day</span><small>A plan for before, during, and after your game, match, meet, or event.</small></span></button>
         <button type="button" class="option" data-val="practice" aria-pressed="false"><span class="tick"></span><span>Practice, training, or other<small>Everyday meals and snacks around school, workouts, and busy days.</small></span></button>
       </div>
       <div class="field" id="otherWrap" style="margin-top:16px" hidden>
@@ -768,7 +768,10 @@
     bindSingle('wxOptions', 'wx');
     bindSingle('focusOptions', 'focus');
 
+    var NOUN = { game: 'game', match: 'match', meet: 'meet', race: 'race', perf: 'competition', round: 'round', other: 'game or event' };
     function paintOther() {
+      var d = KickSports.get(state.sport).terms.day;
+      $('gameDayLbl').textContent = d.charAt(0).toUpperCase() + d.slice(1);
       $('otherWrap').hidden = state.plan !== 'practice';
       if (state.plan !== 'practice') state.other = '';
       paintSingle('planOptions', 'plan'); paintSingle('otherOptions', 'other');
@@ -803,7 +806,7 @@
       var sp = KickSports.get(state.sport), T = sp.terms, kind = kindOf();
       var golf = sp.t === 'round';
       var comp = state.plan === 'tournament' || state.plan === 'game';
-      $('s3h').textContent = comp ? (state.plan === 'tournament' ? 'Day 1 of the tournament' : 'When is the ' + (golf ? 'round' : T.unit) + '?') : (kind === 'camp' ? 'When does camp start?' : kind === 'tryout' ? 'When is the tryout?' : 'When is it?');
+      $('s3h').textContent = comp ? (state.plan === 'tournament' ? 'Day 1 of the tournament' : 'When is the ' + NOUN[sp.t] + '?') : (kind === 'camp' ? 'When does camp start?' : kind === 'tryout' ? 'When is the tryout?' : 'When is it?');
       if (comp && !state.count) state.count = state.plan === 'tournament' ? 3 : 1;
       $('countWrap').hidden = !comp || golf;
       $('countLbl').textContent = T.count + (state.plan === 'tournament' ? ' (day 1)' : '');
