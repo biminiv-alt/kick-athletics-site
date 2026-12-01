@@ -305,11 +305,11 @@
       var gaps = Math.max(0, count - 1);
       food.push([q((count + 1 + (hot ? 1 : 0)) * kids), '20 oz water bottles, full (one frozen if it is hot)']);
       var sd = (count >= 3 || hot || (count >= 2 && sp.i === 'high')) ? q((hot ? Math.max(1, count - 1) : Math.max(1, Math.floor(count / 2))) * kids) : 0;
-      if (sd) food.push([sd, 'sports drinks (12 to 20 oz), for later ' + T.units]);
+      if (sd) food.push([sd, (sd === 1 ? 'sports drink' : 'sports drinks') + ' (12 to 20 oz), for later ' + T.units]);
       food.push([q((count + 1) * kids + 1), 'pieces of easy fruit: bananas, clementines, or a bag of orange slices or grapes']);
       var shortGaps = gap < 90 ? gaps : 0, longGaps = gap >= 90 ? gaps : 0;
       food.push([q((Math.max(1, shortGaps) + 1) * kids + 1), 'quick carbs: small pretzel bags, nut-free granola bars, fig bars or crackers']);
-      if (gaps > 0 && gap < 45) food.push([q(gaps * kids), 'applesauce or fruit pouches for the short gaps']);
+      if (gaps > 0 && gap < 45) food.push([q(gaps * kids), (gaps * kids === 1 ? 'applesauce or fruit pouch for the short gap' : 'applesauce or fruit pouches for the short gaps')]);
       if (cooler) {
         if (gap >= 60 && gap < 120 && gaps > 0) food.push([q(Math.min(gaps, 2) * kids), 'plain bagels or bread rolls']);
         if (longGaps > 0) food.push([q(Math.min(longGaps, 2) * kids), 'turkey or ham sandwiches or wraps, on ice']);
