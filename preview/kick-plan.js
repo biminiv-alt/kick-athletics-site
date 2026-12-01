@@ -301,6 +301,7 @@
     var kids = Math.max(1, parseInt(o.kids, 10) || 1);
     var cooler = src.list.indexOf('packed') >= 0 || src.list.indexOf('home') >= 0 || src.mix;
     var food = [], gear = [];
+    var P = function (n, one, many) { return n === 1 ? one : many; };
     if (comp && kind !== 'tryout' && !isGolf) {
       var gaps = Math.max(0, count - 1);
       food.push([q((count + 1 + (hot ? 1 : 0)) * kids), '20 oz water bottles, full (one frozen if it is hot)']);
@@ -311,10 +312,10 @@
       food.push([q((Math.max(1, shortGaps) + 1) * kids + 1), 'quick carbs: small pretzel bags, nut-free granola bars, fig bars or crackers']);
       if (gaps > 0 && gap < 45) food.push([q(gaps * kids), (gaps * kids === 1 ? 'applesauce or fruit pouch for the short gap' : 'applesauce or fruit pouches for the short gaps')]);
       if (cooler) {
-        if (gap >= 60 && gap < 120 && gaps > 0) food.push([q(Math.min(gaps, 2) * kids), 'plain bagels or bread rolls']);
-        if (longGaps > 0) food.push([q(Math.min(longGaps, 2) * kids), 'turkey or ham sandwiches or wraps, on ice']);
-        food.push([q((longGaps > 0 ? 2 : 1) * kids), 'cheese sticks or yogurt tubes, on ice']);
-        food.push([q(kids), 'chocolate milks (8 oz), on ice, for after the last ' + T.unit]);
+        if (gap >= 60 && gap < 120 && gaps > 0) { var nB = q(Math.min(gaps, 2) * kids); food.push([nB, P(nB, 'plain bagel or bread roll', 'plain bagels or bread rolls')]); }
+        if (longGaps > 0) { var nS = q(Math.min(longGaps, 2) * kids); food.push([nS, P(nS, 'turkey or ham sandwich or wrap', 'turkey or ham sandwiches or wraps') + ', on ice']); }
+        var nC = q((longGaps > 0 ? 2 : 1) * kids); food.push([nC, P(nC, 'cheese stick or yogurt tube', 'cheese sticks or yogurt tubes') + ', on ice']);
+        food.push([q(kids), P(kids, 'chocolate milk', 'chocolate milks') + ' (8 oz), on ice, for after the last ' + T.unit]);
       }
       if (count >= 3 || hot) food.push([1, 'bag of salty pretzels or crackers to share, for the salt']);
       if (o.plan === 'tournament') food.push([1, 'grocery run for day 2: bagels, fruit, yogurt, deli turkey and water']);
@@ -323,26 +324,26 @@
       food.push([2 * kids, 'water bottles (freeze one the night before)']);
       food.push([2 * kids, 'bananas or clementines']);
       food.push([2 * kids, 'granola bars or pretzel bags']);
-      food.push([kids, 'sandwich or wrap for the turn']);
-      food.push([kids, 'bag of trail mix or nut-free snack mix']);
-      if (hot) food.push([kids, 'sports drink for the back nine']);
-      food.push([kids, 'chocolate milk or smoothie for after the round (on ice)']);
+      food.push([kids, P(kids, 'sandwich or wrap', 'sandwiches or wraps') + ' for the turn']);
+      food.push([kids, P(kids, 'bag', 'bags') + ' of trail mix or nut-free snack mix']);
+      if (hot) food.push([kids, P(kids, 'sports drink', 'sports drinks') + ' for the back nine']);
+      food.push([kids, P(kids, 'chocolate milk or smoothie', 'chocolate milks or smoothies') + ' for after the round (on ice)']);
     } else if (kind === 'tryout' || kind === 'camp') {
       food.push([2 * kids, 'water bottles']);
-      food.push([kids, 'sports drink for a long session']);
-      if (kind === 'camp') food.push([kids, 'packed lunch with an ice pack']);
+      food.push([kids, P(kids, 'sports drink', 'sports drinks') + ' for a long session']);
+      if (kind === 'camp') food.push([kids, P(kids, 'packed lunch with an ice pack', 'packed lunches with ice packs')]);
       food.push([2 * kids, 'snacks for breaks: banana, granola bar or pretzels']);
-      food.push([kids, 'recovery snack for the ride home: chocolate milk or a sandwich']);
+      food.push([kids, P(kids, 'recovery snack', 'recovery snacks') + ' for the ride home: chocolate milk or a sandwich']);
     } else if (kind === 'recovery') {
-      food.push([kids, 'water bottle for the day']);
-      food.push([kids, 'afternoon snack']);
+      food.push([kids, P(kids, 'water bottle', 'water bottles') + ' for the day']);
+      food.push([kids, P(kids, 'afternoon snack', 'afternoon snacks')]);
     } else {
       var longP = o.length === 'long' || hot;
-      food.push([(longP ? 2 : 1) * kids, 'water bottle' + (longP ? 's' : '') + ', full']);
-      food.push([kids, 'pre-' + (kind === 'practice' ? 'practice' : 'training') + ' snack']);
-      if (o.length === 'long' || (start !== null && start >= 18 * 60)) food.push([kids, 'quick carb for later: banana, pretzels or a fig bar']);
-      if (longP) food.push([kids, 'sports drink']);
-      food.push([kids, 'car snack for after: chocolate milk and a banana or cheese stick (ice pack if it is warm)']);
+      food.push([(longP ? 2 : 1) * kids, P((longP ? 2 : 1) * kids, 'water bottle', 'water bottles') + ', full']);
+      food.push([kids, 'pre-' + (kind === 'practice' ? 'practice' : 'training') + P(kids, ' snack', ' snacks')]);
+      if (o.length === 'long' || (start !== null && start >= 18 * 60)) food.push([kids, P(kids, 'quick carb', 'quick carbs') + ' for later: banana, pretzels or a fig bar']);
+      if (longP) food.push([kids, P(kids, 'sports drink', 'sports drinks')]);
+      food.push([kids, P(kids, 'car snack', 'car snacks') + ' for after: chocolate milk and a banana or cheese stick (ice pack if it is warm)']);
     }
     gear.push('Wipes and hand sanitizer');
     if (comp) gear.push('Trash bag and napkins');
