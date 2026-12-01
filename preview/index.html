@@ -685,6 +685,12 @@
     // A purchase made on the current live page is stored in v1: always honor it.
     if (old && old.unlocked) state.unlocked = true;
     state.sport = KickSports.normalize(state.sport);
+    // Preview only: ?as=free shows the page as a visitor without the Season Pass (?as=paid undoes it)
+    if (IS_PREVIEW) {
+      var asP = new URLSearchParams(location.search).get('as');
+      try { if (asP === 'free') sessionStorage.setItem('kick_preview_free', '1'); if (asP === 'paid') sessionStorage.removeItem('kick_preview_free'); } catch (e) {}
+      try { if (sessionStorage.getItem('kick_preview_free')) state.unlocked = false; } catch (e) {}
+    }
     save();
 
     function resetDraft() {
