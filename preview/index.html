@@ -116,7 +116,7 @@
     footer a { color: var(--muted); }
 
     /* Quiz */
-    .quiz { padding: 22px 0 30px; }
+    .quiz { padding-top: 22px; padding-bottom: 30px; }
     .progress-track { height: 5px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #FBBF24); width: 20%; transition: width .3s ease; }
     .screen { display: none; animation: fadeIn .25s ease; }
@@ -154,7 +154,7 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Plan output */
-    .plan { padding: 22px 0 10px; }
+    .plan { padding-top: 22px; padding-bottom: 10px; }
     .plan-head h1 { font-size: 26px; font-weight: 900; line-height: 1.15; letter-spacing: -0.3px; margin: 8px 0 6px; }
     .plan-head .meta { color: var(--muted); font-size: 14px; }
     .reminder { font-size: 13px; color: #CBD5E6; background: var(--surface); border-left: 3px solid var(--green); border-radius: 8px; padding: 10px 12px; margin: 14px 0 16px; }
@@ -940,7 +940,7 @@
       el.innerHTML = rows.map(function (r, i) {
         var id = prefix + i, txt = Array.isArray(r) ? r[1] : r, qty = Array.isArray(r) ? r[0] : '';
         var on = persist && state.checked[id];
-        return '<li><label><input type="checkbox" data-ck="' + (persist ? id : '') + '"' + (on ? ' checked' : '') + '><span>' + (qty !== '' ? '<span class="qty">' + esc(qty) + '</span>' : '') + esc(txt) + '</span></label></li>';
+        return '<li><label><input type="checkbox" data-ck="' + (persist ? id : '') + '"' + (on ? ' checked' : '') + '><span>' + (qty !== '' ? '<span class="qty">' + esc(qty) + ' </span>' : '') + esc(txt) + '</span></label></li>';
       }).join('');
     }
     document.addEventListener('change', function (e) {
