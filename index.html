@@ -1622,9 +1622,18 @@
         window.history.replaceState({}, document.title, cleanUrl);
       }
 
+      // Started from the quiz box on a guide page (?start=1)
+      const fromGuideBox = params.get("start") === "1";
+      if (fromGuideBox) {
+        window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
+      }
+
       if (state.unlocked) {
         renderDashboard();
         goStep("dashboard");
+      } else if (fromGuideBox && state.name && state.sport) {
+        trackEvent("QuizStarted", { sport: state.sport, source: "guide_box" });
+        goStep(2);
       } else {
         goStep(1);
       }

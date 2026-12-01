@@ -106,10 +106,17 @@ fbq('track', 'PageView');
     <div class="kicker">NUTRITION</div>
     <h1>What to eat <em>after</em> a game</h1>
     <div class="meta">By Kick Athletics  ·  November 23, 2026  ·  4 min read</div>
-    <div class="top-cta">
-      <div class="tc-text"><strong>What should your athlete eat and drink on game day?</strong>Take the free 2-minute quiz to build a carb, protein and fluid plan for their weight and schedule.</div>
-      <a href="/" data-cta="article_top">Take the free quiz &rarr;</a>
-    </div>
+    <form class="quiz-box" data-quiz-box>
+      <div class="qb-kicker">Free 60-second quiz</div>
+      <div class="qb-title">Build your athlete's game-day fuel plan</div>
+      <p class="qb-sub">Carb, protein and fluid targets for their weight and schedule. Start here and finish in 4 quick steps.</p>
+      <label for="qbName">Athlete's first name</label>
+      <input id="qbName" type="text" maxlength="30" autocomplete="off" placeholder="e.g., Maya or Liam" />
+      <div class="qb-label">Sport</div>
+      <div class="qb-sports"><button type="button" data-val="Softball">Softball</button><button type="button" data-val="Baseball">Baseball</button><button type="button" data-val="Soccer">Soccer</button><button type="button" data-val="Basketball">Basketball</button><button type="button" data-val="Hockey">Hockey</button><button type="button" data-val="Lacrosse">Lacrosse</button></div>
+      <button type="submit" class="qb-go">Start my plan &rarr;</button>
+      <p class="qb-note">Free to start. No sign-up needed.</p>
+    </form>
     <article>
 
 <p>The final whistle is when most families stop thinking about food. It is also when your athlete's body starts repairing muscle and refilling the energy they just burned. What they eat in the next hour or two shapes how they feel at the next practice.</p>
@@ -206,6 +213,7 @@ document.addEventListener('click', function (e) {
   try { gtag('event', 'quiz_cta_click', { cta_position: a.getAttribute('data-cta'), page_path: location.pathname }); } catch (err) {}
 });
 </script>
+<script src="/quiz-box.js" defer></script>
 <script src="/fuel-signup.js" defer></script>
 </body>
 </html>
