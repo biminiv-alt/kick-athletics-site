@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F17" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Kick Athletics | Food planning for growing athletes</title>
+  <meta name="description" content="Know what to feed them and when to pack it. Free day plans for game days, tournament weekends and practice: meal timing, snacks and a packing list built around the food your family eats." />
+  <link rel="canonical" href="https://kickathletics.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kickathletics.com/" />
+  <meta property="og:title" content="Kick Athletics: food planning for growing athletes" />
+  <meta property="og:description" content="Free day plans for game days, tournament weekends and practice: meal timing, snacks and a packing list." />
+  <meta property="og:image" content="https://kickathletics.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/favicon.png"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+  <style>
+    :root {
+      --bg: #0B0F17; --surface: #131A26; --surface-2: #1B2434; --border: #263248;
+      --text: #F4F7FB; --muted: #9AA8C2; --accent: #F59E0B; --accent-hover: #D97706;
+      --accent-soft: rgba(245, 158, 11, 0.14); --green: #10B981; --green-soft: rgba(16, 185, 129, 0.14);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; }
+    a { color: var(--accent); }
+    button { font-family: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
+    .narrow { max-width: 520px; margin: 0 auto; padding: 0 18px; }
+
+    /* Top bar and navigation */
+    .topbar { border-bottom: 1px solid var(--border); background: rgba(11,15,23,0.96); position: sticky; top: 0; z-index: 20; }
+    .topbar-in { max-width: 760px; margin: 0 auto; padding: 12px 18px 0; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; background: none; border: 0; cursor: pointer; text-align: left; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+    .brand b { display: block; font-size: 15px; font-weight: 800; letter-spacing: 0.4px; }
+    .brand small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
+    .step-pill { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+    .nav { display: flex; gap: 18px; overflow-x: auto; padding: 10px 0 10px; scrollbar-width: none; }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a { color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .nav a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; padding: 15px 20px; font-size: 16px; font-weight: 800; cursor: pointer; text-decoration: none; border: 1.5px solid transparent; transition: background .15s ease; }
+    .btn-primary { background: var(--accent); color: #0B0F17; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: #3E5070; }
+    .btn-small { padding: 10px 14px; font-size: 14px; border-radius: 12px; }
+    .btn-block { width: 100%; }
+    .linkbtn { background: none; border: 0; color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; padding: 6px 0; }
+    .linkbtn:hover { color: var(--text); }
+
+    /* Home sections */
+    .hero { padding: 34px 0 26px; }
+    .eyebrow { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 12px; }
+    .hero h1 { font-size: 34px; line-height: 1.12; font-weight: 900; letter-spacing: -0.6px; margin-bottom: 14px; }
+    .hero p.lead { font-size: 17px; color: #CBD5E6; margin-bottom: 22px; max-width: 600px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-actions .btn { flex: 1 1 220px; }
+    .disclose { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .welcome { background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius); padding: 14px 16px; margin: 18px 0 0; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .welcome p { font-size: 14px; }
+    .welcome .acts { display: flex; gap: 8px; align-items: center; }
+    .sec { padding: 30px 0; border-top: 1px solid var(--border); }
+    .sec h2 { font-size: 24px; line-height: 1.2; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.3px; }
+    .sec .sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .cards3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .cards3 { grid-template-columns: repeat(3, 1fr); } .hero h1 { font-size: 44px; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .steps { list-style: none; counter-reset: s; display: grid; gap: 12px; }
+    .steps li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; font-size: 15px; }
+    .steps li:before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 900; display: grid; place-items: center; }
+    .steps b { display: block; }
+    .steps span { color: var(--muted); font-size: 14px; }
+    .tag { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .tag.example { background: #2B3446; color: #E5ECF7; }
+    .example-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .example-grid { display: grid; gap: 12px; }
+    @media (min-width: 680px) { .example-grid { grid-template-columns: 3fr 2fr; } }
+    .compare { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .compare th, .compare td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .compare th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .compare td.c { text-align: center; width: 76px; font-weight: 800; }
+    .yes { color: var(--green); }
+    .no { color: #5B6780; }
+    .facts { list-style: none; display: grid; gap: 8px; margin-top: 14px; font-size: 14px; color: #CBD5E6; }
+    .facts li:before { content: "• "; color: var(--accent); font-weight: 900; }
+    .tools { display: grid; gap: 10px; }
+    @media (min-width: 680px) { .tools { grid-template-columns: 1fr 1fr; } }
+    .tool-link { display: block; text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .tool-link:hover { border-color: #3E5070; }
+    .tool-link b { display: block; font-size: 15px; }
+    .tool-link span { font-size: 13px; color: var(--muted); }
+    details.faq { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    details.faq summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary:after { content: "+"; color: var(--accent); font-weight: 900; }
+    details.faq[open] summary:after { content: "–"; }
+    details.faq p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    .site-guides { margin: 0 auto; padding: 18px 18px 0; max-width: 760px; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.9; }
+    .site-guides strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 4px; letter-spacing: 0.04em; }
+    .site-guides a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; margin: 0 6px; display: inline-block; }
+    .site-guides a:hover { color: var(--accent); }
+    footer { border-top: 1px solid var(--border); margin-top: 30px; padding: 24px 0 40px; font-size: 13px; color: var(--muted); }
+    footer .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0; }
+    footer a { color: var(--muted); }
+
+    /* Quiz */
+    .quiz { padding: 22px 0 30px; }
+    .progress-track { height: 5px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #FBBF24); width: 20%; transition: width .3s ease; }
+    .screen { display: none; animation: fadeIn .25s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .quiz h1 { font-size: 25px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; letter-spacing: -0.3px; }
+    .context { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .field { margin-bottom: 18px; }
+    .flabel, label.flabel { display: block; font-size: 13px; font-weight: 700; color: #CBD5E6; margin-bottom: 8px; }
+    .hint { font-weight: 500; color: var(--muted); }
+    input[type=text], input[type=number], input[type=time], input[type=search] { width: 100%; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 14px; font-size: 16px; color: var(--text); outline: none; font-family: inherit; }
+    input:focus { border-color: var(--accent); }
+    input::placeholder { color: #66748E; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { background: var(--surface); border: 1.5px solid var(--border); color: var(--text); border-radius: 999px; padding: 10px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .chip[aria-pressed=true] { background: var(--accent-soft); border-color: var(--accent); color: #FFFBEB; }
+    .chip.more { color: var(--accent); border-style: dashed; }
+    .option-list { display: flex; flex-direction: column; gap: 10px; }
+    .option { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px; color: var(--text); text-align: left; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; gap: 12px; align-items: flex-start; width: 100%; }
+    .option .tick { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--muted); margin-top: 1px; display: grid; place-items: center; font-size: 12px; color: #0B0F17; }
+    .option.multi .tick { border-radius: 6px; }
+    .option[aria-pressed=true], .option[aria-checked=true] { background: var(--accent-soft); border-color: var(--accent); }
+    .option[aria-pressed=true] .tick, .option[aria-checked=true] .tick { background: var(--accent); border-color: var(--accent); }
+    .option[aria-pressed=true] .tick:after, .option[aria-checked=true] .tick:after { content: "✓"; font-weight: 900; }
+    .option small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 3px; }
+    .sport-more { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .sport-more .chips { margin-top: 10px; max-height: 240px; overflow-y: auto; }
+    .active-athlete { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: #CBD5E6; margin-bottom: 16px; display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .error-msg { color: #F87171; font-size: 13px; margin: 8px 0 0; display: none; }
+    .btn-row { display: flex; gap: 10px; margin-top: 22px; }
+    .btn-back { flex: none; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 14px; padding: 0 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn-row .btn { flex: 1; }
+    .loader { text-align: center; padding: 50px 10px; }
+    .spinner { width: 52px; height: 52px; border: 4px solid var(--surface-2); border-top-color: var(--accent); border-radius: 50%; animation: spin .9s linear infinite; margin: 0 auto 20px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Plan output */
+    .plan { padding: 22px 0 10px; }
+    .plan-head h1 { font-size: 26px; font-weight: 900; line-height: 1.15; letter-spacing: -0.3px; margin: 8px 0 6px; }
+    .plan-head .meta { color: var(--muted); font-size: 14px; }
+    .reminder { font-size: 13px; color: #CBD5E6; background: var(--surface); border-left: 3px solid var(--green); border-radius: 8px; padding: 10px 12px; margin: 14px 0 16px; }
+    .shared-note { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 14px; margin-bottom: 14px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--surface); padding: 5px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 18px; }
+    .tab-btn { background: transparent; border: none; color: var(--muted); font-size: 13px; font-weight: 700; padding: 10px 4px; border-radius: 10px; cursor: pointer; }
+    .tab-btn[aria-selected=true] { background: var(--accent); color: #0B0F17; }
+    .tab-btn .lock { font-size: 10px; display: block; font-weight: 600; opacity: .85; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin: 20px 0 10px; }
+    .tl { list-style: none; display: grid; gap: 10px; }
+    .tl li { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; }
+    .tl .when { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.4px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .tl .src { color: var(--muted); font-weight: 700; text-transform: none; letter-spacing: 0; background: var(--surface-2); border-radius: 999px; padding: 1px 8px; }
+    .tl .t { font-size: 15px; font-weight: 700; margin: 3px 0 3px; }
+    .tl .d { font-size: 14px; color: var(--muted); }
+    .checklist { list-style: none; display: grid; gap: 8px; }
+    .checklist li label { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; font-size: 14px; cursor: pointer; }
+    .checklist input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); flex: none; }
+    .checklist .qty { font-weight: 800; color: var(--accent); margin-right: 4px; }
+    .alt { background: var(--surface); border: 1px dashed #3E5070; border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
+    .alt b { display: block; font-size: 14px; margin-bottom: 2px; }
+    .alt span { font-size: 14px; color: var(--muted); }
+    .tipcard { background: var(--accent-soft); border: 1px solid rgba(245,158,11,0.35); border-radius: 14px; padding: 12px 14px; font-size: 14px; margin-top: 12px; }
+    .assume { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 16px; }
+    .assume summary { font-weight: 700; cursor: pointer; font-size: 14px; }
+    .assume ul { margin: 10px 0 0 18px; color: var(--muted); font-size: 13px; display: grid; gap: 6px; }
+    .share-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .share-row .btn { flex: 1 1 140px; }
+    .plan-actions { display: flex; gap: 16px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+    .upgrade { background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(19,26,38,0.95)); border: 1.5px solid var(--accent); border-radius: var(--radius); padding: 18px; margin-top: 24px; }
+    .upgrade h2 { font-size: 20px; font-weight: 800; margin: 8px 0 4px; }
+    .upgrade p { font-size: 14px; color: #CBD5E6; }
+    .feature-list { list-style: none; margin: 14px 0; display: grid; gap: 10px; }
+    .feature-list li { display: flex; gap: 10px; font-size: 14px; }
+    .feature-list li:before { content: "✓"; color: var(--green); font-weight: 900; flex: none; }
+    .ex-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin: 12px 0; }
+    .ex-box .cap { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .macro-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
+    .macro-val { font-size: 19px; font-weight: 800; color: var(--accent); }
+    .macro-lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .price-line { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 12px; }
+    .price-big { font-size: 28px; font-weight: 900; }
+    .fine { font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px; }
+    .fine a { color: inherit; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .day-pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .day-pill { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .day-pill[aria-pressed=true] { background: var(--surface-2); border-color: var(--accent); color: var(--text); }
+    .meal-row { border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .meal-row:last-child { border-bottom: 0; }
+    .meal-lbl { font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: .4px; }
+    .meal-txt { font-size: 14px; margin-top: 2px; }
+    .badge-on { font-size: 11px; font-weight: 800; color: var(--green); background: var(--green-soft); padding: 4px 9px; border-radius: 999px; text-transform: uppercase; }
+    .print-only { display: none; }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .topbar, .no-print, footer, .site-guides, .tabs, .upgrade, [data-fuel-signup], #home-view { display: none !important; }
+      .print-only { display: block; }
+      .tl li, .checklist li label, .alt, .assume, .reminder, .tipcard { background: #fff !important; border-color: #999 !important; color: #000 !important; break-inside: avoid; }
+      .tl .d, .alt span, .assume ul, .plan-head .meta { color: #333 !important; }
+      .tl .when, .checklist .qty { color: #000 !important; }
+      .tab-panel { display: none !important; }
+      #tab-day { display: block !important; }
+      .assume[open] ul, .assume ul { display: grid !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-in">
+      <div class="brand-row">
+        <a class="brand" href="./" data-go="home" aria-label="Kick Athletics home">
+          <img src="/kick-mark-64.png" alt="" width="32" height="32">
+          <span><b>KICK ATHLETICS</b><small>Food planning for growing athletes</small></span>
+        </a>
+        <span class="step-pill" id="stepIndicator" hidden>Step 1 of 5</span>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a href="#tools" data-go="home">Free tools</a>
+        <a href="/articles/">Guides</a>
+        <a href="#about" data-go="home">About</a>
+        <a href="#pricing" data-go="home">Pricing</a>
+        <a href="#restore" data-go="home">Restore purchase</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================ HOME ============================ -->
+  <main id="home-view">
+    <div class="wrap">
+      <section class="hero">
+        <div class="eyebrow">For parents of growing athletes</div>
+        <h1>Know what to feed them. Know when to pack it.</h1>
+        <p class="lead">Simple meals, snack timing, and packing lists for game days, tournament weekends, and practice. Built around foods your family actually eats, with guidance to support growth, energy, and recovery.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-start="" data-cta="hero">Build a free day plan</button>
+          <a class="btn btn-ghost" href="#example">See an example</a>
+        </div>
+        <p class="disclose">Start free. Optional planning tools: $29 one-time.</p>
+        <div class="welcome" id="welcomeBack" hidden>
+          <p id="welcomeText"></p>
+          <div class="acts">
+            <button type="button" class="btn btn-primary btn-small" id="openPlanBtn">Open my plan</button>
+            <button type="button" class="linkbtn" data-reset>Start fresh</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="example" aria-labelledby="exH">
+        <div class="example-head">
+          <h2 id="exH">What a day plan looks like</h2>
+          <span class="tag example">Example</span>
+        </div>
+        <p class="sub" id="exSub">A sample plan, not yours: soccer game day, 10:00 AM start, home breakfast and packed snacks. Yours is built from your sport, schedule and food.</p>
+        <div class="example-grid">
+          <div>
+            <div class="section-title" style="margin-top:0">When to eat what</div>
+            <ul class="tl" id="exTimeline"></ul>
+          </div>
+          <div>
+            <div class="section-title" style="margin-top:0">Packing checklist</div>
+            <ul class="checklist" id="exPack"></ul>
+          </div>
+        </div>
+        <div style="margin-top:16px"><button type="button" class="btn btn-primary btn-block" data-start="" data-cta="example">Build my free day plan</button></div>
+      </section>
+
+      <section class="sec" aria-labelledby="useH">
+        <h2 id="useH">Plan the day in front of you</h2>
+        <p class="sub">Pick the kind of day. The plan changes with it.</p>
+        <div class="cards3">
+          <div class="card"><h3>Tournament weekend</h3><p>Food, fluids, and packing for competition across the weekend.</p><button type="button" class="btn btn-ghost btn-small btn-block" data-start="tournament" data-cta="use_tournament">Plan a weekend</button></div>
+          <div class="card"><h3>Game day</h3><p>A plan for before, during, and after your game, match, meet, or event.</p><button type="button" class="btn btn-ghost btn-small btn-block" data-start="game" data-cta="use_game">Plan a game day</button></div>
+          <div class="card"><h3>Practice, training, or other</h3><p>Everyday meals and snacks around school, workouts, and busy days.</p><button type="button" class="btn btn-ghost btn-small btn-block" data-start="practice" data-cta="use_practice">Plan a practice day</button></div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="howH">
+        <h2 id="howH">How it works</h2>
+        <ol class="steps" style="margin-top:14px">
+          <li><div><b>Pick the sport and the day</b><span>19 sports, from soccer and swimming to golf and dance.</span></div></li>
+          <li><div><b>Add the timing and where food comes from</b><span>Start time if you know it, plus home cooking, packed snacks, drive-thru, hotel breakfast or the snack bar.</span></div></li>
+          <li><div><b>Get your day plan</b><span>When to eat what, a packing checklist and easy swaps. Print it or text it to the team. No email needed.</span></div></li>
+        </ol>
+      </section>
+
+      <section class="sec" id="pricing" aria-labelledby="priceH">
+        <h2 id="priceH">What's free and what's $29</h2>
+        <p class="sub">The day plan is free. The Season Pass adds planning tools for the whole week.</p>
+        <table class="compare">
+          <thead><tr><th scope="col">Feature</th><th scope="col" class="c">Free</th><th scope="col" class="c">Season Pass</th></tr></thead>
+          <tbody>
+            <tr><td>Day plan: when to eat what, for your sport and schedule</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+            <tr><td>Packing checklist with amounts</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+            <tr><td>Food swaps for home, packed, drive-thru, hotel and snack-bar days</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+            <tr><td>Print and share your plan</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+            <tr><td>Packing planner, hydration calculator and all guides</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+            <tr><td>Estimated daily carb, protein and fluid ranges for your athlete's age and weight</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+            <tr><td>7-day meal plan for game, practice and recovery days</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+            <tr><td>Shopping lists for any grocery store, Costco, Target, Trader Joe's or a gas-station stop</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+          </tbody>
+        </table>
+        <ul class="facts">
+          <li>$29, paid once through Stripe. No subscription and no recurring charge.</li>
+          <li>Access is saved in the browser you buy on. Use the same phone and browser to come back to it.</li>
+          <li id="restore">Bought on another phone or browser, or cleared your history? Email <a href="mailto:hello@kickathletics.com?subject=Restore%20my%20Season%20Pass">hello@kickathletics.com</a> with the email you paid with and we'll get you back in.</li>
+        </ul>
+      </section>
+
+      <section class="sec" id="tools" aria-labelledby="toolsH">
+        <h2 id="toolsH">Free tools</h2>
+        <p class="sub">No sign-up needed.</p>
+        <div class="tools">
+          <a class="tool-link" href="tournament-packing-list/"><b>Tournament packing planner</b><span>A cooler checklist with amounts for your number of games and gaps.</span></a>
+          <a class="tool-link" href="/hydration-calculator/"><b>Hydration calculator</b><span>How much water and sports drink for game day.</span></a>
+          <a class="tool-link" href="/team-snack-sheet/"><b>Team snack sheet</b><span>A one-page plan for the team snack rotation.</span></a>
+          <a class="tool-link" href="/tournament-day-fuel-plan/"><b>Tournament Day Fuel Plan (PDF)</b><span>A printable one-page plan for the cooler lid.</span></a>
+        </div>
+      </section>
+
+      <section class="sec" id="about" aria-labelledby="aboutH">
+        <h2 id="aboutH">About Kick Athletics</h2>
+        <p class="sub" style="color:#CBD5E6">Kick Athletics is a small, independent website for sports parents. We turn general food guidance for healthy, active kids into practical plans: what to serve, when to serve it, and what to pack.</p>
+        <p class="sub">Our plans and guides are general information, not medical or nutrition advice, and they have not been reviewed by a registered dietitian. Every child is different. If your athlete has a medical condition, a food allergy, or a concern about eating or weight, follow the advice of their doctor or a registered dietitian. Questions or corrections: <a href="mailto:hello@kickathletics.com">hello@kickathletics.com</a>.</p>
+      </section>
+
+      <section class="sec" aria-labelledby="faqH">
+        <h2 id="faqH">Questions</h2>
+        <details class="faq"><summary>Is the day plan really free?</summary><p>Yes. You get the full day plan, packing checklist, swaps, print and share without paying or giving an email. The $29 Season Pass is optional.</p></details>
+        <details class="faq"><summary>Which sports does it cover?</summary><p>Baseball, softball, basketball, soccer, volleyball, swimming, diving, golf, football, hockey, lacrosse, tennis, track and field, cross country, wrestling, gymnastics, cheer, dance, and other or multiple sports. Timing and wording change with the sport; the food guidance is general for all of them.</p></details>
+        <details class="faq"><summary>What ages is it for?</summary><p>The day plan works for any school-age athlete. The Season Pass daily ranges accept ages 7 to 19. They are general estimates from your athlete's weight and type of day, not a prescription, and they do not restrict calories.</p></details>
+        <details class="faq"><summary>What happens to my answers?</summary><p>Your answers are saved only in this browser so you can come back to your plan. We use Google Analytics and the Meta pixel to count visits and plan starts. We do not send your athlete's name, age, weight or health answers to them. Shared plan links include the sport and schedule, never the name.</p></details>
+        <details class="faq"><summary>How do I get my Season Pass on another phone?</summary><p>Email <a href="mailto:hello@kickathletics.com?subject=Restore%20my%20Season%20Pass">hello@kickathletics.com</a> with the email you used at checkout.</p></details>
+        <details class="faq"><summary>Refunds or other questions?</summary><p>Email <a href="mailto:hello@kickathletics.com">hello@kickathletics.com</a>.</p></details>
+      </section>
+    </div>
+
+    <div class="narrow no-print"><div data-fuel-signup data-place="home" data-theme="dark"></div></div>
+
+    <nav class="site-guides" aria-label="Free guides">
+      <strong>Free guides for sports parents</strong>
+      <a href="/hydration-calculator/">Free hydration calculator</a>
+      <a href="tournament-packing-list/">Tournament packing list</a>
+      <a href="/team-snack-sheet/">Free team snack sheet</a>
+      <a href="/articles/game-day-breakfast/">Game-day breakfast</a>
+      <a href="/articles/what-to-eat-night-before-game/">Night-before dinner</a>
+      <a href="/articles/how-much-water-youth-athlete-game-day/">Game-day water</a>
+      <a href="/articles/how-much-protein-youth-athlete/">Protein by weight</a>
+      <a href="/articles/tournament-food-kit/">Tournament food kit</a>
+      <a href="/articles/what-to-eat-before-practice/">Before practice</a>
+      <a href="/articles/what-to-eat-after-practice/">After practice</a>
+      <a href="/articles/tournament-travel-food-hotel/">Hotel and travel food</a>
+      <a href="/tournament-day-fuel-plan/">Free Tournament Day Fuel Plan</a>
+      <a href="/articles/">All articles</a>
+    </nav>
+    <nav class="site-guides" aria-label="Pre-game food by sport">
+      <strong>What to eat before the game, by sport</strong>
+      <a href="/articles/what-to-eat-before-a-soccer-game/">Soccer</a>
+      <a href="/articles/what-to-eat-before-a-basketball-game/">Basketball</a>
+      <a href="/articles/what-to-eat-before-a-hockey-game/">Hockey</a>
+      <a href="/articles/what-to-eat-before-a-volleyball-game/">Volleyball</a>
+      <a href="/articles/what-to-eat-before-a-lacrosse-game/">Lacrosse</a>
+      <a href="/articles/what-to-eat-before-a-football-game/">Football</a>
+      <a href="/articles/what-to-eat-before-a-baseball-game/">Baseball</a>
+      <a href="/articles/what-to-eat-before-a-softball-game/">Softball</a>
+      <a href="/articles/what-to-eat-at-a-swim-meet/">Swim meets</a>
+      <a href="/articles/what-to-eat-at-a-track-meet/">Track meets</a>
+      <a href="/articles/cross-country-meet-food/">Cross country</a>
+      <a href="/articles/gymnastics-meet-food/">Gymnastics</a>
+      <a href="/articles/wrestling-tournament-food/">Wrestling</a>
+      <a href="/articles/cheer-competition-food/">Cheer</a>
+      <a href="/articles/dance-competition-food/">Dance</a>
+      <a href="/articles/tennis-tournament-food/">Tennis</a>
+      <a href="/articles/junior-golf-tournament-food/">Junior golf</a>
+      <a href="/articles/figure-skating-competition-food/">Figure skating</a>
+      <a href="/articles/ski-race-day-food/">Ski racing</a>
+      <a href="/articles/martial-arts-tournament-food/">Martial arts</a>
+    </nav>
+    <nav class="site-guides" aria-label="Tournament food and snacks">
+      <strong>Tournament food and team snacks</strong>
+      <a href="/articles/soccer-tournament-food/">Soccer tournaments</a>
+      <a href="/articles/baseball-softball-tournament-food/">Baseball and softball tournaments</a>
+      <a href="/articles/basketball-tournament-food/">Basketball tournaments</a>
+      <a href="/articles/hockey-tournament-food/">Hockey tournaments</a>
+      <a href="/articles/volleyball-tournament-food/">Volleyball tournaments</a>
+      <a href="/articles/lacrosse-tournament-food/">Lacrosse tournaments</a>
+      <a href="/articles/two-games-in-one-day/">Two games in one day</a>
+      <a href="/articles/concession-stand-food-guide/">Concession stand picks</a>
+      <a href="/articles/fast-food-before-a-game/">Fast food before a game</a>
+      <a href="/articles/road-trip-snacks-away-games/">Road trip snacks</a>
+      <a href="/articles/team-snack-ideas-youth-sports/">Team snack ideas</a>
+      <a href="/articles/healthy-snacks-for-young-athletes/">30 healthy snacks</a>
+      <a href="/articles/how-long-before-a-game-should-kids-eat/">When to eat before a game</a>
+      <a href="/articles/is-chocolate-milk-good-after-sports/">Chocolate milk after sports</a>
+      <a href="/articles/nut-free-team-snacks/">Nut-free team snacks</a>
+    </nav>
+  </main>
+
+  <!-- ============================ QUIZ ============================ -->
+  <main id="quiz-view" class="narrow quiz" hidden>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+    <!-- Step 1: athlete -->
+    <section class="screen" id="step-1" aria-labelledby="s1h">
+      <h1 id="s1h">Who's the plan for?</h1>
+      <p class="context">Growing athletes need food for everyday life as well as activity. These details help us tailor general guidance.</p>
+      <div class="active-athlete" id="activeAthlete" hidden>
+        <span id="activeAthleteText"></span>
+        <button type="button" class="linkbtn" data-reset>Start fresh</button>
+      </div>
+      <div class="field">
+        <label class="flabel" for="athleteName">First name (optional)</label>
+        <input type="text" id="athleteName" placeholder="Enter first name" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" />
+      </div>
+      <div class="field">
+        <span class="flabel" id="sportLbl">Sport</span>
+        <div class="chips" id="sportCommon" role="group" aria-labelledby="sportLbl"></div>
+        <div class="sport-more" id="sportMore" hidden>
+          <label class="flabel" for="sportSearch" style="margin-bottom:6px">Find a sport</label>
+          <input type="search" id="sportSearch" placeholder="Type to search" autocomplete="off" />
+          <div class="chips" id="sportAll" role="group" aria-label="All sports"></div>
+        </div>
+        <p class="error-msg" id="err-1" role="alert">Pick a sport to continue.</p>
+      </div>
+      <div class="btn-row"><button type="button" class="btn btn-primary" data-next="1">Continue →</button></div>
+    </section>
+
+    <!-- Step 2: what are you planning for -->
+    <section class="screen" id="step-2" aria-labelledby="s2h">
+      <h1 id="s2h">What are you planning for?</h1>
+      <p class="context">Build meals and snacks around the day ahead, with room for growth and recovery.</p>
+      <div class="option-list" id="planOptions" role="group" aria-labelledby="s2h">
+        <button type="button" class="option" data-val="tournament" aria-pressed="false"><span class="tick"></span><span>Tournament weekend<small>Food, fluids, and packing for competition across the weekend.</small></span></button>
+        <button type="button" class="option" data-val="game" aria-pressed="false"><span class="tick"></span><span>Game day<small>A plan for before, during, and after your game, match, meet, or event.</small></span></button>
+        <button type="button" class="option" data-val="practice" aria-pressed="false"><span class="tick"></span><span>Practice, training, or other<small>Everyday meals and snacks around school, workouts, and busy days.</small></span></button>
+      </div>
+      <div class="field" id="otherWrap" style="margin-top:16px" hidden>
+        <span class="flabel" id="otherLbl">What kind of day? <span class="hint">(optional)</span></span>
+        <div class="chips" id="otherOptions" role="group" aria-labelledby="otherLbl">
+          <button type="button" class="chip" data-val="practice" aria-pressed="false">After-school practice</button>
+          <button type="button" class="chip" data-val="training" aria-pressed="false">Weekend training</button>
+          <button type="button" class="chip" data-val="camp" aria-pressed="false">Camp or clinic</button>
+          <button type="button" class="chip" data-val="tryout" aria-pressed="false">Tryout</button>
+          <button type="button" class="chip" data-val="recovery" aria-pressed="false">Recovery or rest day</button>
+          <button type="button" class="chip" data-val="something" aria-pressed="false">Something else</button>
+        </div>
+      </div>
+      <p class="error-msg" id="err-2" role="alert">Pick what you're planning for.</p>
+      <div class="btn-row"><button type="button" class="btn-back" data-back="2" aria-label="Back">←</button><button type="button" class="btn btn-primary" data-next="2">Continue →</button></div>
+    </section>
+
+    <!-- Step 3: schedule -->
+    <section class="screen" id="step-3" aria-labelledby="s3h">
+      <h1 id="s3h">When is it?</h1>
+      <p class="context">Build meals and snacks around the day ahead, with room for growth and recovery.</p>
+      <div class="field" id="countWrap">
+        <span class="flabel" id="countLbl">Games that day</span>
+        <div class="chips" id="countOptions" role="group" aria-labelledby="countLbl">
+          <button type="button" class="chip" data-val="1">1</button><button type="button" class="chip" data-val="2">2</button><button type="button" class="chip" data-val="3">3</button><button type="button" class="chip" data-val="4">4</button><button type="button" class="chip" data-val="5">5+</button>
+        </div>
+      </div>
+      <div class="field" id="gapWrap">
+        <span class="flabel" id="gapLbl">Typical gap between games <span class="hint">(end of one to start of the next)</span></span>
+        <div class="chips" id="gapOptions" role="group" aria-labelledby="gapLbl">
+          <button type="button" class="chip" data-val="30">Under 45 min</button><button type="button" class="chip" data-val="60">About 1 hour</button><button type="button" class="chip" data-val="105">90 min to 2 hours</button><button type="button" class="chip" data-val="150">2 hours or more</button>
+        </div>
+      </div>
+      <div class="field" id="lengthWrap">
+        <span class="flabel" id="lengthLbl">How long is it?</span>
+        <div class="chips" id="lengthOptions" role="group" aria-labelledby="lengthLbl">
+          <button type="button" class="chip" data-val="short">About 1 hour</button><button type="button" class="chip" data-val="mid">1.5 to 2 hours</button><button type="button" class="chip" data-val="long">More than 2 hours</button>
+        </div>
+      </div>
+      <div class="field" id="schoolWrap">
+        <span class="flabel" id="schoolLbl">Coming straight from school?</span>
+        <div class="chips" id="schoolOptions" role="group" aria-labelledby="schoolLbl">
+          <button type="button" class="chip" data-val="yes">Yes</button><button type="button" class="chip" data-val="no">No</button>
+        </div>
+      </div>
+      <div class="field" id="timeWrap">
+        <label class="flabel" for="startTime"><span id="timeLbl">Start time</span> <span class="hint">(optional)</span></label>
+        <input type="time" id="startTime" />
+        <button type="button" class="linkbtn" id="clearTime">Not sure yet</button>
+      </div>
+      <div class="field">
+        <span class="flabel" id="wxLbl">Where is it?</span>
+        <div class="chips" id="wxOptions" role="group" aria-labelledby="wxLbl">
+          <button type="button" class="chip" data-val="in">Indoors</button><button type="button" class="chip" data-val="cool">Outside</button><button type="button" class="chip" data-val="hot">Outside, hot</button>
+        </div>
+      </div>
+      <div class="btn-row"><button type="button" class="btn-back" data-back="3" aria-label="Back">←</button><button type="button" class="btn btn-primary" data-next="3">Continue →</button></div>
+    </section>
+
+    <!-- Step 4: food sources -->
+    <section class="screen" id="step-4" aria-labelledby="s4h">
+      <h1 id="s4h">Where will your athlete's food come from?</h1>
+      <p class="context">Start with foods your family already prepares, buys, and enjoys. <br>Choose all that apply. We'll use foods that fit your day.</p>
+      <div class="option-list" id="foodOptions" role="group" aria-labelledby="s4h"></div>
+      <p class="error-msg" id="err-4" role="alert">Choose at least one, or pick "A mix / not sure yet".</p>
+      <div class="btn-row"><button type="button" class="btn-back" data-back="4" aria-label="Back">←</button><button type="button" class="btn btn-primary" data-next="4">Continue →</button></div>
+    </section>
+
+    <!-- Step 5: optional focus -->
+    <section class="screen" id="step-5" aria-labelledby="s5h">
+      <h1 id="s5h">Anything you want the plan to help with?</h1>
+      <p class="context">Optional. Pick one, or skip it.</p>
+      <div class="option-list" id="focusOptions" role="group" aria-labelledby="s5h">
+        <button type="button" class="option" data-val="none" aria-pressed="false"><span class="tick"></span><span>Nothing specific, just a plan</span></button>
+        <button type="button" class="option" data-val="energy" aria-pressed="false"><span class="tick"></span><span>Energy dips late in the day</span></button>
+        <button type="button" class="option" data-val="stomach" aria-pressed="false"><span class="tick"></span><span>Nervous or upset stomach before they play</span></button>
+        <button type="button" class="option" data-val="picky" aria-pressed="false"><span class="tick"></span><span>Picky eater</span></button>
+        <button type="button" class="option" data-val="heat" aria-pressed="false"><span class="tick"></span><span>Hot days, heavy sweating or cramps</span></button>
+      </div>
+      <div class="btn-row"><button type="button" class="btn-back" data-back="5" aria-label="Back">←</button><button type="button" class="btn btn-primary" data-next="5">Build my plan →</button></div>
+    </section>
+
+    <section class="screen" id="step-loader" aria-live="polite">
+      <div class="loader"><div class="spinner"></div><h1 id="loaderTitle" style="font-size:20px">Building your plan…</h1><p class="context" id="loaderSub"></p></div>
+    </section>
+  </main>
+
+  <!-- ============================ PLAN ============================ -->
+  <main id="plan-view" class="narrow plan" hidden>
+    <div class="shared-note no-print" id="sharedNote" hidden>Someone shared this plan with you. It isn't saved to your browser. <button type="button" class="linkbtn" data-start="" data-cta="shared" style="color:var(--accent)">Build one for your athlete</button></div>
+    <div class="plan-head">
+      <div class="print-only" style="font-weight:800">Kick Athletics · kickathletics.com</div>
+      <span class="tag" id="planTag">Your free day plan</span>
+      <h1 id="planTitle">Day plan</h1>
+      <div class="meta" id="planMeta"></div>
+    </div>
+    <p class="reminder">A flexible starting point for meals, snacks, and activity. Adjust with appetite and your family's professional guidance.</p>
+
+    <div class="tabs no-print" role="tablist" aria-label="Plan sections">
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-day" aria-controls="tab-day" aria-selected="true" data-tab="day">Day plan</button>
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-week" aria-controls="tab-week" aria-selected="false" data-tab="week">7-day meals<span class="lock" data-lock>Season Pass</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-shop" aria-controls="tab-shop" aria-selected="false" data-tab="shop">Shopping list<span class="lock" data-lock>Season Pass</span></button>
+    </div>
+
+    <div class="tab-panel active" id="tab-day" role="tabpanel" aria-labelledby="tabbtn-day">
+      <div class="section-title">When to eat what</div>
+      <ul class="tl" id="planTimeline"></ul>
+      <div class="tipcard" id="planTip" hidden></div>
+      <div class="section-title">Packing checklist</div>
+      <ul class="checklist" id="planFood"></ul>
+      <div class="section-title" style="font-size:12px;color:var(--muted)">Also in the bag</div>
+      <ul class="checklist" id="planGear"></ul>
+      <div class="section-title">Easy swaps</div>
+      <div id="planAlts"></div>
+      <details class="assume" open>
+        <summary>How this plan works</summary>
+        <ul id="planAssume"></ul>
+      </details>
+      <p class="print-only" style="margin-top:10px;font-size:11px">Practical food habits to support growth, energy, and recovery. Free day plans at kickathletics.com</p>
+      <div class="share-row no-print">
+        <button type="button" class="btn btn-ghost btn-small" id="printBtn">Print</button>
+        <button type="button" class="btn btn-ghost btn-small" id="shareBtn">Share link</button>
+        <a class="btn btn-ghost btn-small" id="smsBtn" href="#">Text it</a>
+      </div>
+      <p class="fine no-print">Shared links include the sport, schedule and food choices. They never include your athlete's name.</p>
+      <div class="plan-actions no-print" id="planOwnActions">
+        <button type="button" class="linkbtn" id="editPlanBtn">Edit answers</button>
+        <button type="button" class="linkbtn" data-reset>Start fresh</button>
+      </div>
+      <div id="upgradeDay"></div>
+    </div>
+
+    <div class="tab-panel" id="tab-week" role="tabpanel" aria-labelledby="tabbtn-week"></div>
+    <div class="tab-panel" id="tab-shop" role="tabpanel" aria-labelledby="tabbtn-shop"></div>
+  </main>
+
+  <footer class="no-print">
+    <div class="wrap">
+      <p>Kick Athletics. Practical food habits to support growth, energy, and recovery.</p>
+      <div class="links">
+        <a href="mailto:hello@kickathletics.com">Support: hello@kickathletics.com</a>
+        <a href="#about" data-go="home">About</a>
+        <a href="#pricing" data-go="home">Pricing</a>
+        <a href="#restore" data-go="home">Restore purchase</a>
+        <a href="/articles/">Guides</a>
+      </div>
+      <p>General guidance for healthy kids, not medical or nutrition advice. If your athlete has a medical condition, a food allergy, or a concern about eating or weight, follow their doctor's advice.</p>
+      <p style="margin-top:8px">© 2026 Kick Athletics</p>
+    </div>
+  </footer>
+
+  <script src="kick-sports.js"></script>
+  <script src="kick-plan.js"></script>
+  <script>
+  (function () {
+    // =====================================================================
+    // CONFIG
+    // =====================================================================
+    var PAYMENT_LINK_URL = "https://buy.stripe.com/cNibJ35II2ny6LOahC1RC00";
+    var GA_ID = "G-HWE08FHRDH";
+    var META_PIXEL_ID = "1039362762480125";
+    var IS_PREVIEW = location.pathname.indexOf('/preview') === 0; // preview never sends analytics
+    var BASE = IS_PREVIEW ? '/preview/' : '/';
+
+    // ---- analytics (no names, ages, weights or health answers, ever) ----
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    if (!IS_PREVIEW) {
+      var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(g);
+      gtag('js', new Date()); gtag('config', GA_ID);
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', META_PIXEL_ID); fbq('track', 'PageView');
+    }
+    var SAFE_KEYS = ['sport', 'plan_type', 'step', 'step_name', 'method', 'cta', 'source', 'value', 'currency', 'transaction_id', 'tab', 'food_count'];
+    function track(name, params, done) {
+      params = params || {};
+      var clean = {};
+      SAFE_KEYS.forEach(function (k) { if (params[k] !== undefined) clean[k] = params[k]; });
+      if (IS_PREVIEW) { try { console.log('[preview analytics]', name, clean); } catch (e) {} if (done) done(); return; }
+      var called = false; var finish = function () { if (!called) { called = true; if (done) done(); } };
+      try {
+        var p = Object.assign({ transport_type: 'beacon' }, clean);
+        if (done) p.event_callback = finish;
+        gtag('event', name, p);
+      } catch (e) {}
+      try {
+        if (window.fbq) {
+          if (name === 'day_plan_view') fbq('track', 'Lead', { content_name: 'Day plan' });
+          else if (name === 'begin_checkout') fbq('track', 'InitiateCheckout', { value: 29, currency: 'USD' });
+          else if (name === 'purchase') fbq('track', 'Purchase', { value: 29, currency: 'USD' }, clean.transaction_id ? { eventID: clean.transaction_id } : undefined);
+          else fbq('trackCustom', name, clean);
+        }
+      } catch (e) {}
+      if (done) setTimeout(finish, 900);
+    }
+
+    // =====================================================================
+    // STATE (v2). Reads the old v1 save once so existing families keep their
+    // athlete and their Season Pass. "Start fresh" never touches the pass.
+    // =====================================================================
+    var KEY = 'kick_athletics_state_v2', OLD_KEY = 'kick_athletics_state_v1';
+    function blank() {
+      return { v: 2, name: '', sport: '', plan: '', other: '', count: 0, gap: 60, time: '', length: 'mid', school: 'yes', wx: '', food: [], focus: '', done: false, age: null, weightLbs: null, store: 'any', checked: {}, selectedDay: 0, unlocked: false };
+    }
+    function readJSON(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+    var saved = readJSON(KEY);
+    var old = readJSON(OLD_KEY);
+    var state = Object.assign(blank(), saved || {});
+    if (!state.migrated && old) {
+      // One-time copy of the old save. Anything already in v2 (for example a
+      // name or sport typed into a guide-page quiz box) wins.
+      var planMap = { 'Tournament Weekend (Multi-Game)': 'tournament', 'Single Game Day': 'game', 'Heavy Practice Week': 'practice' };
+      var focusMap = { 'Fades in the second half': 'energy', 'Stomach upset or bloating': 'stomach', 'Picky eater': 'picky', 'Cramps and dehydration': 'heat' };
+      var storeMap = { 'Costco': 'costco', 'Target': 'target', "Trader Joe's": 'tj', 'Quick-Mart': 'quick' };
+      var boxOnly = saved && !saved.plan;
+      if (!saved || !('name' in saved)) state.name = (old.name || '').slice(0, 30);
+      if (!state.sport) state.sport = KickSports.normalize(old.sport);
+      if (!state.plan && !boxOnly) state.plan = planMap[old.schedule] || '';
+      if (!state.focus) state.focus = focusMap[old.struggle] || '';
+      if (state.store === 'any') state.store = storeMap[old.store] || 'any';
+      if (!state.food.length) state.food = old.store === 'Quick-Mart' ? ['packed', 'concession'] : (old.store ? ['packed'] : []);
+      if (!state.age && old.age) state.age = old.age;
+      if (!state.weightLbs && old.weightLbs) state.weightLbs = old.weightLbs;
+      if (old.unlocked) state.unlocked = true;
+      if (!boxOnly) state.done = !!(state.sport && state.plan && state.food.length);
+    }
+    state.migrated = true;
+    // A purchase made on the current live page is stored in v1: always honor it.
+    if (old && old.unlocked) state.unlocked = true;
+    state.sport = KickSports.normalize(state.sport);
+    save();
+
+    function resetDraft() {
+      var keep = { unlocked: state.unlocked, migrated: true };
+      state = Object.assign(blank(), keep);
+      save();
+    }
+
+    // =====================================================================
+    // HELPERS
+    // =====================================================================
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function possessive(n) { return n ? n + (/s$/i.test(n) ? "'" : "'s") : 'Your athlete\'s'; }
+    var views = ['home-view', 'quiz-view', 'plan-view'];
+    function show(view) {
+      views.forEach(function (v) { $(v).hidden = v !== view; });
+      $('stepIndicator').hidden = view !== 'quiz-view';
+    }
+
+    // =====================================================================
+    // SPORT PICKER (shared config)
+    // =====================================================================
+    function sportChip(s) {
+      return '<button type="button" class="chip" data-sport="' + s.id + '" aria-pressed="' + (state.sport === s.id) + '">' + esc(s.name) + '</button>';
+    }
+    function renderSports() {
+      var common = KickSports.list.filter(function (s) { return s.common; });
+      var html = common.map(sportChip).join('');
+      var cur = state.sport && KickSports.get(state.sport);
+      if (cur && !cur.common) html += sportChip(cur);
+      html += '<button type="button" class="chip more" id="moreSportsBtn" aria-expanded="' + !$('sportMore').hidden + '" aria-controls="sportMore">More sports</button>';
+      $('sportCommon').innerHTML = html;
+      renderAllSports();
+    }
+    function renderAllSports() {
+      var q = ($('sportSearch').value || '').toLowerCase().trim();
+      var list = KickSports.list.filter(function (s) { return !q || s.name.toLowerCase().indexOf(q) >= 0; });
+      $('sportAll').innerHTML = list.length ? list.map(sportChip).join('') : '<span class="hint">No match. Pick "Other / multiple sports".</span>';
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sport]');
+      if (b) {
+        state.sport = b.getAttribute('data-sport');
+        if (!state.wx) state.wx = '';
+        save(); renderSports(); $('err-1').style.display = 'none';
+        return;
+      }
+      if (e.target.closest('#moreSportsBtn')) {
+        $('sportMore').hidden = !$('sportMore').hidden;
+        renderSports();
+        if (!$('sportMore').hidden) $('sportSearch').focus();
+      }
+    });
+    $('sportSearch').addEventListener('input', renderAllSports);
+
+    // =====================================================================
+    // CHOICE GROUPS
+    // =====================================================================
+    function bindSingle(boxId, key, after) {
+      var box = $(boxId);
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-val]'); if (!b) return;
+        var v = b.getAttribute('data-val');
+        state[key] = (key === 'count' || key === 'gap') ? parseInt(v, 10) : v;
+        save(); paintSingle(boxId, key);
+        if (after) after(v);
+      });
+    }
+    function paintSingle(boxId, key) {
+      [].forEach.call($(boxId).querySelectorAll('button[data-val]'), function (b) {
+        b.setAttribute('aria-pressed', String(String(state[key]) === b.getAttribute('data-val')));
+      });
+    }
+    bindSingle('planOptions', 'plan', function () { $('err-2').style.display = 'none'; paintOther(); state.count = 0; save(); });
+    bindSingle('otherOptions', 'other');
+    bindSingle('countOptions', 'count', function () { paintSchedule(); });
+    bindSingle('gapOptions', 'gap');
+    bindSingle('lengthOptions', 'length');
+    bindSingle('schoolOptions', 'school');
+    bindSingle('wxOptions', 'wx');
+    bindSingle('focusOptions', 'focus');
+
+    function paintOther() {
+      $('otherWrap').hidden = state.plan !== 'practice';
+      if (state.plan !== 'practice') state.other = '';
+      paintSingle('planOptions', 'plan'); paintSingle('otherOptions', 'other');
+    }
+
+    // food (multi-select; "mix" is a fallback that clears the others)
+    var FOOD_IDS = ['home', 'packed', 'drive', 'restaurant', 'hotel', 'concession', 'mix'];
+    $('foodOptions').innerHTML = FOOD_IDS.map(function (id) {
+      return '<button type="button" class="option multi" role="checkbox" data-food="' + id + '" aria-checked="false"><span class="tick"></span><span>' + esc(KickPlan.SOURCES[id].label) + '</span></button>';
+    }).join('');
+    $('foodOptions').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-food]'); if (!b) return;
+      var id = b.getAttribute('data-food');
+      var list = state.food.slice();
+      var i = list.indexOf(id);
+      if (i >= 0) list.splice(i, 1);
+      else if (id === 'mix') list = ['mix'];
+      else { list = list.filter(function (x) { return x !== 'mix'; }); list.push(id); }
+      state.food = list; save(); paintFood(); $('err-4').style.display = 'none';
+    });
+    function paintFood() {
+      [].forEach.call($('foodOptions').querySelectorAll('[data-food]'), function (b) {
+        b.setAttribute('aria-checked', String(state.food.indexOf(b.getAttribute('data-food')) >= 0));
+      });
+    }
+
+    function kindOf() { return state.plan === 'practice' ? (state.other || 'practice') : state.plan; }
+    function isComp() { return state.plan === 'tournament' || state.plan === 'game' || kindOf() === 'tryout'; }
+
+    // Step 3 shows only the questions that change the plan
+    function paintSchedule() {
+      var sp = KickSports.get(state.sport), T = sp.terms, kind = kindOf();
+      var golf = sp.t === 'round';
+      var comp = state.plan === 'tournament' || state.plan === 'game';
+      $('s3h').textContent = comp ? (state.plan === 'tournament' ? 'Day 1 of the tournament' : 'When is the ' + (golf ? 'round' : T.unit) + '?') : (kind === 'camp' ? 'When does camp start?' : kind === 'tryout' ? 'When is the tryout?' : 'When is it?');
+      if (comp && !state.count) state.count = state.plan === 'tournament' ? 3 : 1;
+      $('countWrap').hidden = !comp || golf;
+      $('countLbl').textContent = T.count + (state.plan === 'tournament' ? ' (day 1)' : '');
+      $('gapWrap').hidden = !comp || golf || (state.count || 1) < 2;
+      $('gapLbl').firstChild.textContent = (T.gap || 'Typical gap') + ' ';
+      $('lengthWrap').hidden = !(kind === 'practice' || kind === 'training' || kind === 'something');
+      $('schoolWrap').hidden = kind !== 'practice';
+      $('timeLbl').textContent = comp ? ((state.count || 1) > 1 ? T.start : T.startOne) : (kind === 'tryout' ? 'Check-in time' : kind === 'camp' ? 'Drop-off time' : 'Start time');
+      $('startTime').value = state.time || '';
+      if (!state.wx) state.wx = sp.w === 'in' ? 'in' : 'cool';
+      ['countOptions', 'gapOptions', 'lengthOptions', 'schoolOptions', 'wxOptions'].forEach(function (id) {
+        paintSingle(id, { countOptions: 'count', gapOptions: 'gap', lengthOptions: 'length', schoolOptions: 'school', wxOptions: 'wx' }[id]);
+      });
+      save();
+    }
+    $('startTime').addEventListener('change', function () { state.time = this.value || ''; save(); });
+    $('clearTime').addEventListener('click', function () { state.time = ''; $('startTime').value = ''; save(); });
+
+    // =====================================================================
+    // QUIZ NAVIGATION
+    // =====================================================================
+    var STEP_NAMES = { 1: 'athlete', 2: 'plan_type', 3: 'schedule', 4: 'food_sources', 5: 'focus' };
+    function skip3() { return kindOf() === 'recovery'; }
+    function goStep(n) {
+      show('quiz-view');
+      [].forEach.call(document.querySelectorAll('#quiz-view .screen'), function (s) { s.classList.remove('active'); });
+      $(typeof n === 'number' ? 'step-' + n : 'step-' + n).classList.add('active');
+      if (typeof n === 'number') {
+        $('stepIndicator').textContent = 'Step ' + n + ' of 5';
+        $('progressFill').style.width = (n * 20) + '%';
+      }
+      if (n === 1) paintStep1();
+      if (n === 2) paintOther();
+      if (n === 3) paintSchedule();
+      if (n === 4) paintFood();
+      if (n === 5) paintSingle('focusOptions', 'focus');
+      window.scrollTo(0, 0);
+      var h = document.querySelector('#quiz-view .screen.active h1');
+      if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function paintStep1() {
+      $('athleteName').value = state.name || '';
+      var has = state.done && (state.name || state.sport);
+      $('activeAthlete').hidden = !has;
+      if (has) $('activeAthleteText').textContent = 'Editing: ' + (state.name || 'your athlete') + (state.sport ? ' · ' + KickSports.get(state.sport).name : '');
+      renderSports();
+    }
+    $('athleteName').addEventListener('input', function () { state.name = this.value.trim().slice(0, 30); save(); });
+
+    var started = false;
+    function next(n) {
+      if (n === 1) {
+        state.name = $('athleteName').value.trim().slice(0, 30);
+        if (!state.sport) { $('err-1').style.display = 'block'; return; }
+        save();
+        if (!started) { started = true; track('quiz_start', { sport: state.sport }); }
+        track('quiz_step_complete', { step: 1, step_name: STEP_NAMES[1] });
+        goStep(2);
+      } else if (n === 2) {
+        if (!state.plan) { $('err-2').style.display = 'block'; return; }
+        track('quiz_step_complete', { step: 2, step_name: STEP_NAMES[2], plan_type: kindOf() });
+        goStep(skip3() ? 4 : 3);
+      } else if (n === 3) {
+        state.time = $('startTime').value || ''; save();
+        track('quiz_step_complete', { step: 3, step_name: STEP_NAMES[3] });
+        goStep(4);
+      } else if (n === 4) {
+        if (!state.food.length) { $('err-4').style.display = 'block'; return; }
+        track('quiz_step_complete', { step: 4, step_name: STEP_NAMES[4], food_count: state.food.length });
+        goStep(5);
+      } else if (n === 5) {
+        track('quiz_step_complete', { step: 5, step_name: STEP_NAMES[5] });
+        runLoader();
+      }
+    }
+    function back(n) {
+      if (n === 4 && skip3()) return goStep(2);
+      goStep(n - 1);
+    }
+    document.addEventListener('click', function (e) {
+      var nx = e.target.closest('[data-next]'); if (nx) return next(parseInt(nx.getAttribute('data-next'), 10));
+      var bk = e.target.closest('[data-back]'); if (bk) return back(parseInt(bk.getAttribute('data-back'), 10));
+    });
+    // Enter in the name box continues
+    $('athleteName').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); next(1); } });
+
+    function runLoader() {
+      var sp = KickSports.get(state.sport);
+      goStep('loader');
+      $('loaderTitle').textContent = 'Building ' + possessive(state.name).replace("Your athlete's", 'your') + ' plan…';
+      $('loaderSub').textContent = 'Matching ' + sp.name.toLowerCase() + ' timing to the food you picked.';
+      setTimeout(function () {
+        state.done = true; save();
+        openPlan(false);
+        track('day_plan_view', { sport: state.sport, plan_type: kindOf() });
+      }, 900);
+    }
+
+    // =====================================================================
+    // PLAN VIEW
+    // =====================================================================
+    var shared = null; // plan opened from a shared link (not saved)
+    function planInput(src) {
+      return { sport: src.sport, plan: src.plan, other: src.other, count: src.count, gap: src.gap, time: src.time, length: src.length, school: src.school, wx: src.wx, food: src.food, focus: src.focus };
+    }
+    function shareQuery(src) {
+      var q = ['sport=' + encodeURIComponent(src.sport), 'plan=' + src.plan];
+      if (src.other) q.push('ot=' + src.other);
+      if (src.count) q.push('n=' + src.count);
+      if (src.gap) q.push('gap=' + src.gap);
+      if (src.time) q.push('t=' + encodeURIComponent(src.time));
+      if (src.length) q.push('len=' + src.length);
+      if (src.school) q.push('sch=' + src.school);
+      if (src.wx) q.push('wx=' + src.wx);
+      if (src.food && src.food.length) q.push('food=' + src.food.join(','));
+      return q.join('&');
+    }
+    function readShared(p) {
+      var sport = KickSports.normalize(p.get('sport'));
+      var plan = p.get('plan');
+      if (!sport || ['tournament', 'game', 'practice'].indexOf(plan) < 0) return null;
+      var food = (p.get('food') || '').split(',').filter(function (f) { return KickPlan.SOURCES[f]; });
+      return { sport: sport, plan: plan, other: (p.get('ot') || '').replace(/[^a-z]/g, ''), count: parseInt(p.get('n'), 10) || 0, gap: parseInt(p.get('gap'), 10) || 60,
+        time: KickPlan.parseTime(p.get('t')) !== null ? p.get('t') : '', length: p.get('len') || 'mid', school: p.get('sch') || 'yes', wx: ['in', 'cool', 'hot'].indexOf(p.get('wx')) >= 0 ? p.get('wx') : '', food: food, focus: '' };
+    }
+
+    function renderTimeline(el, res) {
+      el.innerHTML = res.timeline.map(function (t) {
+        return '<li><div class="when"><span>' + esc(t.when) + (t.clock ? ' · ' + esc(t.clock) : '') + '</span>' + (t.source ? '<span class="src">' + esc(t.source) + '</span>' : '') + '</div>' +
+          '<div class="t">' + esc(t.title) + '</div><div class="d">' + esc(t.detail || '') + '</div></li>';
+      }).join('');
+    }
+    function renderChecklist(el, rows, prefix, persist) {
+      el.innerHTML = rows.map(function (r, i) {
+        var id = prefix + i, txt = Array.isArray(r) ? r[1] : r, qty = Array.isArray(r) ? r[0] : '';
+        var on = persist && state.checked[id];
+        return '<li><label><input type="checkbox" data-ck="' + (persist ? id : '') + '"' + (on ? ' checked' : '') + '><span>' + (qty !== '' ? '<span class="qty">' + esc(qty) + '</span>' : '') + esc(txt) + '</span></label></li>';
+      }).join('');
+    }
+    document.addEventListener('change', function (e) {
+      var c = e.target.closest('[data-ck]');
+      if (c && c.getAttribute('data-ck')) { state.checked[c.getAttribute('data-ck')] = c.checked; save(); }
+    });
+
+    var lastRes = null, lastSrc = null;
+    function openPlan(fromShared) {
+      var src = fromShared ? shared : state;
+      var res = KickPlan.build(planInput(src));
+      lastRes = res; lastSrc = src;
+      show('plan-view');
+      $('sharedNote').hidden = !fromShared;
+      $('planOwnActions').hidden = !!fromShared;
+      $('planTag').textContent = state.unlocked && !fromShared ? 'Season Pass active' : (fromShared ? 'Shared day plan' : 'Your free day plan');
+      $('planTitle').textContent = (!fromShared && state.name ? possessive(state.name) + ' ' : '') + res.title.charAt(0).toLowerCase() + res.title.slice(1);
+      if (!(!fromShared && state.name)) $('planTitle').textContent = res.title;
+      $('planMeta').textContent = res.sub + '.';
+      renderTimeline($('planTimeline'), res);
+      $('planTip').hidden = !res.tip; $('planTip').textContent = res.tip;
+      var pfx = fromShared ? '' : 'p_' + [src.sport, src.plan, src.other, src.count, src.gap].join('_') + '_';
+      renderChecklist($('planFood'), res.food, pfx + 'f', !fromShared);
+      renderChecklist($('planGear'), res.gear, pfx + 'g', !fromShared);
+      $('planAlts').innerHTML = res.alts.map(function (a) { return '<div class="alt"><b>' + esc(a.title) + '</b><span>' + esc(a.detail) + '</span></div>'; }).join('');
+      $('planAssume').innerHTML = res.assumptions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('');
+      [].forEach.call(document.querySelectorAll('[data-lock]'), function (l) { l.hidden = !!state.unlocked; });
+      $('upgradeDay').innerHTML = state.unlocked ? '' : upgradeHTML('day');
+      switchTab('day');
+      wireUpgradeView();
+      window.scrollTo(0, 0);
+    }
+
+    // ---- tabs ----
+    function switchTab(name) {
+      ['day', 'week', 'shop'].forEach(function (t) {
+        $('tab-' + t).classList.toggle('active', t === name);
+        $('tabbtn-' + t).setAttribute('aria-selected', String(t === name));
+      });
+      if (name === 'week') renderWeek();
+      if (name === 'shop') renderShop();
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-tab]'); if (!t) return;
+      var name = t.getAttribute('data-tab'); switchTab(name);
+      if (name !== 'day' && !state.unlocked) track('paywall_view', { tab: name, sport: state.sport, plan_type: kindOf() });
+    });
+
+    // ---- upgrade card (paid features described exactly as built) ----
+    var EXAMPLE_T = calculateTargets(105, 13, 'Tournament');
+    function upgradeHTML(place) {
+      return '<section class="upgrade" data-upgrade="' + place + '" aria-labelledby="up-' + place + '">' +
+        '<span class="tag">Optional</span>' +
+        '<h2 id="up-' + place + '">Season Pass: planning tools for the whole week</h2>' +
+        '<p>Your day plan stays free. The Season Pass adds:</p>' +
+        '<ul class="feature-list">' +
+          '<li><span><b>Estimated daily ranges</b> for carbs, protein and fluids, from your athlete\'s age and weight.</span></li>' +
+          '<li><span><b>A 7-day meal plan</b> with breakfast, lunch, a pre-activity snack and dinner for ' + (state.plan === 'practice' ? 'practice, training and recovery days' : 'practice, game and recovery days') + '.</span></li>' +
+          '<li><span><b>Shopping lists</b> for any grocery store, Costco, Target, Trader Joe\'s or a gas-station stop.</span></li>' +
+          '<li><span>Your plan and check-offs saved in this browser.</span></li>' +
+        '</ul>' +
+        '<div class="ex-box"><div class="cap"><span class="tag example" style="font-size:10px">Example</span> Daily ranges for a sample 13-year-old, 105 lb athlete on a tournament weekend. Not your athlete\'s numbers.</div>' +
+        '<div class="macro-grid"><div class="macro-box"><div class="macro-val">' + EXAMPLE_T.carbs + 'g</div><div class="macro-lbl">Carbs / day</div></div><div class="macro-box"><div class="macro-val">' + EXAMPLE_T.protein + 'g</div><div class="macro-lbl">Protein / day</div></div><div class="macro-box"><div class="macro-val">' + EXAMPLE_T.fluidsOz + 'oz</div><div class="macro-lbl">Fluids / day</div></div></div></div>' +
+        '<div class="price-line"><div><div style="font-size:14px;font-weight:800;color:var(--accent)">SEASON PASS</div><div style="font-size:13px;color:var(--muted)">One-time payment. No subscription.</div></div><div class="price-big">$29</div></div>' +
+        '<button type="button" class="btn btn-primary btn-block" data-checkout="' + place + '">Get the Season Pass, $29</button>' +
+        '<p class="fine">Secure checkout with Stripe. Apple Pay and major cards. Access is saved in the browser you buy on.</p>' +
+        '<p class="fine">Already bought it? Email <a href="mailto:hello@kickathletics.com?subject=Restore%20my%20Season%20Pass">hello@kickathletics.com</a> to restore it.</p>' +
+      '</section>';
+    }
+    var upgradeSeen = false;
+    function wireUpgradeView() {
+      var el = document.querySelector('#upgradeDay [data-upgrade]');
+      if (!el || upgradeSeen || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (en) {
+        if (en.some(function (x) { return x.isIntersecting; })) { upgradeSeen = true; io.disconnect(); track('paywall_view', { tab: 'day', sport: state.sport, plan_type: kindOf() }); }
+      }, { threshold: 0.4 });
+      io.observe(el);
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-checkout]'); if (!b) return;
+      save();
+      track('begin_checkout', { value: 29, currency: 'USD', cta: b.getAttribute('data-checkout') }, function () { location.href = PAYMENT_LINK_URL; });
+    });
+
+    // =====================================================================
+    // SEASON PASS CONTENT (same daily-range formula as before; unchanged)
+    // =====================================================================
+    function calculateTargets(weightLbs, age, schedule) {
+      var lbs = Math.max(45, Math.min(260, Number(weightLbs) || 105));
+      var weightKg = lbs / 2.20462;
+      var carbFactor = schedule.indexOf('Tournament') >= 0 ? 6.2 : 5.5;
+      var proteinFactor = age >= 14 ? 1.55 : 1.4;
+      var fluidFactor = schedule.indexOf('Tournament') >= 0 ? 0.75 : 0.65;
+      return { carbs: Math.round((weightKg * carbFactor) / 5) * 5, protein: Math.round((weightKg * proteinFactor) / 5) * 5, fluidsOz: Math.round((lbs * fluidFactor) / 2) * 2 };
+    }
+
+    var MEAL_DAYS = [
+      { label: 'Day 1 · Practice', breakfast: 'Scrambled egg and cheese breakfast wrap, banana, 12 oz water', lunch: 'Turkey and cheddar roll-up, pretzels, grapes and string cheese', preSnack: 'Applesauce pouch and a handful of Goldfish or graham crackers (about 45 min before)', dinner: 'Build-your-own chicken burrito bowls (white rice, black beans, light cheese, salsa)' },
+      { label: 'Day 2 · Practice', breakfast: 'Greek yogurt parfait with honey, granola and berries', lunch: 'Grilled chicken wrap, baked chips, sliced apples with peanut butter', preSnack: 'Half a peanut butter and honey sandwich, 10 oz water', dinner: 'Spaghetti with meat sauce, garlic bread and a side salad' },
+      { label: 'Day 3 · Recovery', breakfast: 'Two toaster waffles with peanut butter and sliced strawberries, milk', lunch: 'Leftover pasta or a chicken and rice thermos, orange slices', preSnack: 'Trail mix (pretzels, raisins, a few chocolate chips) and a cheese stick', dinner: 'Sheet-pan teriyaki chicken, jasmine rice and steamed broccoli' },
+      { label: 'Day 4 · Practice', breakfast: 'Oatmeal made with milk, brown sugar and sliced banana', lunch: 'Ham and Swiss slider rolls, baby carrots and a berry fruit cup', preSnack: 'Fig bars or a chewy granola bar, 12 oz water', dinner: 'Lean ground beef tacos on soft flour tortillas with rice' },
+      { label: 'Day 5 · Day before', breakfast: 'Bagel with cream cheese, 2 hard-boiled eggs, orange juice', lunch: 'Chicken noodle soup or a turkey sub, pretzels, grapes', preSnack: 'Banana, crackers and an extra water bottle', dinner: 'Familiar pasta night: chicken and marinara pasta with breadsticks' },
+      { label: 'Day 6 · Game day', breakfast: 'Egg wrap or toast with honey and a banana, 2 to 3 hours before', lunch: 'Cooler: turkey pinwheels, pretzels, applesauce pouches, orange slices', preSnack: 'Between games: fruit chews or orange slices and water or a sports drink', dinner: 'Chocolate milk right after, then a burger or chicken sandwich with potatoes' },
+      { label: 'Day 7 · Recovery', breakfast: 'Pancakes with syrup, 2 scrambled eggs and berries', lunch: 'Grilled cheese and tomato soup, or a chicken quesadilla and fruit', preSnack: 'Chocolate milk or a Greek yogurt smoothie', dinner: 'Grilled salmon or chicken, roasted sweet potatoes and green beans' }
+    ];
+    var PRACTICE_DAYS = MEAL_DAYS.slice(0, 4).concat([
+      { label: 'Day 5 · Long training day', breakfast: 'Bagel with peanut butter, a banana and milk', lunch: 'Turkey sub, pretzels, grapes and water', preSnack: 'Yogurt with granola 60 to 90 minutes before, then half a banana if it runs late', dinner: 'Chicken and rice bowls with beans, salsa and cheese' },
+      { label: 'Day 6 · Practice', breakfast: 'Eggs and toast with fruit', lunch: 'Leftover rice bowl or a peanut butter and jelly sandwich, apple, cheese stick', preSnack: 'Crackers and cheese with an orange', dinner: 'Turkey meatballs with pasta and green beans' },
+      MEAL_DAYS[6]
+    ]);
+    var FOOD_NOTES = {
+      drive: 'Drive-thru night: grilled chicken sandwich or turkey sub, fruit cup and milk.',
+      restaurant: 'Restaurant night: pasta, a rice bowl, fajitas or grilled chicken with a potato.',
+      hotel: 'Hotel morning: oatmeal, a bagel with peanut butter, yogurt and fruit. Skip the pastry tray.',
+      concession: 'Snack-bar day: banana, pretzels, a granola bar and water.'
+    };
+    var FOCUS_TIPS = {
+      energy: 'Make sure there is a real meal 2 to 3 hours before and a small carb top-off before the start.',
+      stomach: 'Keep the last meal small and plain, and test new foods on rest days.',
+      picky: 'Stick with familiar foods. Consistency beats a "perfect" menu.',
+      heat: 'On hot days, start with a full bottle and pair salty snacks with fluids. If cramps keep happening, check with their doctor.'
+    };
+
+    function lockedHTML(what) {
+      return '<p class="context" style="margin-bottom:0">' + what + ' are part of the Season Pass. Your day plan stays free.</p>' + upgradeHTML(what === 'Shopping lists' ? 'shop' : 'week');
+    }
+
+    function renderWeek() {
+      var el = $('tab-week');
+      if (!state.unlocked) { el.innerHTML = lockedHTML('7-day meal plans'); return; }
+      var hasAW = state.age && state.weightLbs;
+      var t = hasAW ? calculateTargets(state.weightLbs, state.age, state.plan === 'tournament' ? 'Tournament' : '') : null;
+      var days = state.plan === 'practice' ? PRACTICE_DAYS : MEAL_DAYS;
+      var day = days[state.selectedDay] || days[0];
+      var notes = (state.food || []).map(function (f) { return FOOD_NOTES[f]; }).filter(Boolean);
+      el.innerHTML =
+        '<div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><b>Estimated daily ranges</b><span class="badge-on">Season Pass</span></div>' +
+        (hasAW
+          ? '<div class="macro-grid"><div class="macro-box"><div class="macro-val">' + t.carbs + 'g</div><div class="macro-lbl">Carbs / day</div></div><div class="macro-box"><div class="macro-val">' + t.protein + 'g</div><div class="macro-lbl">Protein / day</div></div><div class="macro-box"><div class="macro-val">' + t.fluidsOz + 'oz</div><div class="macro-lbl">Fluids / day</div></div></div>' +
+            '<p class="context" style="margin:10px 0 0;font-size:12px">From age ' + esc(state.age) + ' and ' + esc(state.weightLbs) + ' lb, for a ' + (state.plan === 'tournament' ? 'tournament' : 'regular') + ' day. <button type="button" class="linkbtn" id="editAW">Change</button></p>'
+          : '') +
+        '<div id="awForm"' + (hasAW ? ' hidden' : '') + '><p class="context" style="margin-bottom:10px">Growing athletes need food for everyday life as well as activity. Add age and weight to see general daily ranges.</p>' +
+          '<div class="row-2"><div class="field"><label class="flabel" for="awAge">Age (7 to 19)</label><input type="number" inputmode="numeric" id="awAge" min="7" max="19" placeholder="Age" value="' + esc(state.age || '') + '"></div>' +
+          '<div class="field"><label class="flabel" for="awWt">Weight (lb)</label><input type="number" inputmode="numeric" id="awWt" min="45" max="260" placeholder="Weight" value="' + esc(state.weightLbs || '') + '"></div></div>' +
+          '<p class="error-msg" id="awErr">Enter an age from 7 to 19 and a weight from 45 to 260 lb.</p>' +
+          '<button type="button" class="btn btn-primary btn-small btn-block" id="awSave">Show daily ranges</button></div>' +
+        '<details class="assume" style="margin-top:12px"><summary>How these ranges are estimated</summary><ul>' +
+          '<li>Inputs: weight, age and type of day. Ages 7 to 19, weight 45 to 260 lb.</li>' +
+          '<li>Carbs: about 5.5 g per kg of body weight a day, or 6.2 g on tournament days. Protein: about 1.4 g per kg (1.55 g from age 14). Fluids: about 0.65 oz per lb a day, or 0.75 oz on tournament days.</li>' +
+          '<li>These are rough planning ranges, not targets to hit exactly, and never a reason to restrict food. Growth, appetite and activity vary. They have not been reviewed by a registered dietitian. If you have concerns about eating or weight, talk to your athlete\'s doctor.</li>' +
+        '</ul></details></div>' +
+        (FOCUS_TIPS[state.focus] ? '<div class="tipcard" style="margin:0 0 12px">' + esc(FOCUS_TIPS[state.focus]) + '</div>' : '') +
+        '<div class="day-pill-row" role="group" aria-label="Day">' + days.map(function (d, i) { return '<button type="button" class="day-pill" data-day="' + i + '" aria-pressed="' + (i === (state.selectedDay || 0)) + '">' + esc(d.label) + '</button>'; }).join('') + '</div>' +
+        '<div class="card">' +
+          '<div class="meal-row"><div class="meal-lbl">Breakfast</div><div class="meal-txt">' + esc(day.breakfast) + '</div></div>' +
+          '<div class="meal-row"><div class="meal-lbl">Lunch</div><div class="meal-txt">' + esc(day.lunch) + '</div></div>' +
+          '<div class="meal-row"><div class="meal-lbl">Before activity</div><div class="meal-txt">' + esc(day.preSnack) + '</div></div>' +
+          '<div class="meal-row"><div class="meal-lbl">Dinner</div><div class="meal-txt">' + esc(day.dinner) + '</div></div>' +
+        '</div>' +
+        (notes.length ? '<div class="section-title">Swaps for how your family eats</div>' + notes.map(function (n) { return '<div class="alt"><span>' + esc(n) + '</span></div>'; }).join('') : '');
+      var ea = $('editAW'); if (ea) ea.onclick = function () { $('awForm').hidden = false; };
+      $('awSave').onclick = function () {
+        var a = parseInt($('awAge').value, 10), w = parseInt($('awWt').value, 10);
+        if (!a || a < 7 || a > 19 || !w || w < 45 || w > 260) { $('awErr').style.display = 'block'; return; }
+        state.age = a; state.weightLbs = w; save(); renderWeek();
+      };
+    }
+    document.addEventListener('click', function (e) {
+      var d = e.target.closest('[data-day]'); if (!d) return;
+      state.selectedDay = parseInt(d.getAttribute('data-day'), 10); save(); renderWeek();
+    });
+
+    var STORES = { any: 'Any grocery store', costco: 'Costco', target: 'Target', tj: "Trader Joe's", quick: 'Gas station / Quick-Mart' };
+    var STORE_LISTS = {
+      any: ['Bagels or bread, and peanut butter', 'Bananas, apples, clementines and grapes', 'Yogurt cups and string cheese', 'Pretzels, crackers and granola bars', 'Applesauce or fruit pouches', 'Deli turkey for sandwiches', 'Chocolate milk', 'A case of water, plus a few sports drinks for long days'],
+      costco: ['GoGo squeeZ applesauce pouches (bulk box)', "Nature's Bakery fig bars (variety pack)", 'Kirkland turkey and cheese pinwheels (deli)', 'Individual pretzel bags or Goldfish packs', 'Electrolyte drink packs or sports drinks', 'Fairlife chocolate milk (after the game)', 'Clementines and bananas'],
+      target: ['Good & Gather applesauce pouches', 'Uncrustables PB&J (keep cold in the cooler)', "Snyder's mini pretzel packs", "Annie's fruit snacks", 'BodyArmor or Gatorade', 'Horizon chocolate milk boxes', 'String cheese and grapes'],
+      tj: ['Apple and mango fruit sauce crushers', 'This Strawberry Walks Into a Bar (cereal bars)', 'Peanut butter filled pretzel nuggets', 'Turkey and provolone wrap (fresh grab-and-go)', 'Electrolyte water or coconut water', 'Bananas and mandarin oranges'],
+      quick: ['Pretzels or baked chips (salty quick carbs)', 'A banana and a soft-baked granola bar', 'Turkey and cheese sandwich (cooler section)', 'Sports drink plus two large cold waters', 'Chocolate milk (after the last game)', 'Skip: fried roller food, heavy pastries, energy drinks']
+    };
+    function renderShop() {
+      var el = $('tab-shop');
+      if (!state.unlocked) { el.innerHTML = lockedHTML('Shopping lists'); return; }
+      var st = STORE_LISTS[state.store] ? state.store : 'any';
+      el.innerHTML = '<p class="context">Pick where you shop. "Any grocery store" works anywhere.</p>' +
+        '<div class="chips" role="group" aria-label="Store" style="margin-bottom:14px">' + Object.keys(STORES).map(function (k) { return '<button type="button" class="chip" data-store="' + k + '" aria-pressed="' + (k === st) + '">' + esc(STORES[k]) + '</button>'; }).join('') + '</div>' +
+        '<div class="section-title">' + esc(STORES[st]) + ' list</div><ul class="checklist" id="shopList"></ul>';
+      renderChecklist($('shopList'), STORE_LISTS[st], 'shop_' + st + '_', true);
+    }
+    document.addEventListener('click', function (e) {
+      var s = e.target.closest('[data-store]'); if (!s) return;
+      state.store = s.getAttribute('data-store'); save(); renderShop();
+    });
+
+    // =====================================================================
+    // PRINT / SHARE
+    // =====================================================================
+    function shareURL(medium) {
+      return location.origin + BASE + '?' + shareQuery(lastSrc) + '&utm_source=share&utm_medium=' + medium + '&utm_campaign=day_plan';
+    }
+    function shareText() { return lastRes ? lastRes.title + ': when to eat what and a packing list.' : 'Free day plan for sports parents.'; }
+    $('printBtn').addEventListener('click', function () { track('plan_print', { sport: lastSrc && lastSrc.sport, plan_type: lastSrc && lastSrc.plan }); window.print(); });
+    $('shareBtn').addEventListener('click', function () {
+      var url = shareURL(navigator.share ? 'native' : 'copy');
+      if (navigator.share) {
+        navigator.share({ title: 'Kick Athletics day plan', text: shareText(), url: url }).then(function () { track('plan_share', { method: 'native' }); }).catch(function () {});
+      } else {
+        var done = function () { $('shareBtn').textContent = 'Link copied'; setTimeout(function () { $('shareBtn').textContent = 'Share link'; }, 2000); track('plan_share', { method: 'copy' }); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link', url); });
+        else prompt('Copy this link', url);
+      }
+    });
+    $('smsBtn').addEventListener('click', function () {
+      this.href = 'sms:?&body=' + encodeURIComponent(shareText() + ' ' + shareURL('sms'));
+      track('plan_share', { method: 'sms' });
+    });
+
+    // =====================================================================
+    // HOME
+    // =====================================================================
+    function renderExample() {
+      var ex = KickPlan.build({ sport: 'soccer', plan: 'game', count: 1, time: '10:00', wx: 'cool', food: ['home', 'packed'] });
+      renderTimeline($('exTimeline'), { timeline: ex.timeline.slice(0, 6) });
+      renderChecklist($('exPack'), ex.food.slice(0, 6), 'ex', false);
+    }
+    function paintHome() {
+      var has = state.done && state.sport && state.plan;
+      $('welcomeBack').hidden = !has;
+      if (has) {
+        var t = KickPlan.build(planInput(state)).title;
+        $('welcomeText').textContent = 'Welcome back. ' + (state.name ? possessive(state.name) + ' ' + t.charAt(0).toLowerCase() + t.slice(1) : t) + ' is saved in this browser.';
+      }
+    }
+    function goHome(hash) {
+      show('home-view'); paintHome();
+      if (hash) { var el = document.querySelector(hash); if (el) setTimeout(function () { el.scrollIntoView(); }, 0); }
+      else window.scrollTo(0, 0);
+    }
+    document.addEventListener('click', function (e) {
+      var s = e.target.closest('[data-start]');
+      if (s) {
+        e.preventDefault();
+        var preset = s.getAttribute('data-start');
+        if (preset) { state.plan = preset; if (preset !== 'practice') state.other = ''; state.count = 0; save(); }
+        track('plan_cta_click', { cta: s.getAttribute('data-cta') || '' });
+        shared = null;
+        goStep(1);
+        return;
+      }
+      var gh = e.target.closest('[data-go=home]');
+      if (gh) {
+        if (!$('home-view').hidden) return; // normal anchor jump on the home page
+        e.preventDefault();
+        var href = gh.getAttribute('href') || '';
+        goHome(href.charAt(0) === '#' ? href : '');
+        return;
+      }
+      if (e.target.closest('[data-reset]')) {
+        if (!confirm('Start fresh? This clears the current plan and answers in this browser. A Season Pass stays active.')) return;
+        resetDraft(); shared = null; goStep(1);
+      }
+    });
+    $('openPlanBtn').addEventListener('click', function () { track('plan_return', { sport: state.sport, plan_type: kindOf() }); openPlan(false); });
+    $('editPlanBtn').addEventListener('click', function () { goStep(1); });
+
+    // =====================================================================
+    // INIT
+    // =====================================================================
+    renderExample();
+    var params = new URLSearchParams(location.search);
+
+    // Back from Stripe: /?unlocked=true (Stripe may add session_id)
+    if (params.get('unlocked') === 'true') {
+      var first = !state.unlocked;
+      var sid = params.get('session_id') || '';
+      state.unlocked = true; save();
+      if (first) track('purchase', { value: 29, currency: 'USD', transaction_id: sid || undefined });
+      history.replaceState({}, document.title, location.pathname);
+      if (state.done && state.sport && state.plan) openPlan(false); else goStep(1);
+      return;
+    }
+    // Opened from a shared plan link
+    var sh = readShared(params);
+    if (sh) {
+      shared = sh;
+      track('plan_share_open', { sport: sh.sport, plan_type: sh.plan });
+      openPlan(true);
+      return;
+    }
+    // Started from the quiz box on a guide page
+    if (params.get('start') === '1') {
+      history.replaceState({}, document.title, location.pathname);
+      if (state.sport) { track('quiz_start', { sport: state.sport, source: 'guide_box' }); started = true; goStep(2); }
+      else goStep(1);
+      return;
+    }
+    // Season Pass holders with a saved plan go straight to it
+    if (state.unlocked && state.done && state.sport && state.plan) { track('plan_return', { sport: state.sport, plan_type: kindOf() }); openPlan(false); return; }
+    goHome(location.hash || '');
+  })();
+  </script>
+  <script src="/fuel-signup.js" defer></script>
+</body>
+</html>
