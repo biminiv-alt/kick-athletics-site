@@ -72,7 +72,7 @@
         var s = {};
         try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (err) {}
         var name = (form.querySelector('input').value || '').trim().slice(0, 30);
-        if (s.sport && s.sport !== sport) { s.plan = ''; s.done = false; s.count = 0; s.wx = ''; }
+        if (s.sport && s.sport !== sport) { s.plan = ''; s.done = false; s.count = 0; s.wx = ''; s.time = ''; }
         s.name = name; s.sport = sport;
         try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (err) {}
         var go = function () { location.href = HOME + '?start=1'; };
