@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F17" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Kick Athletics | Food planning for growing athletes</title>
+  <title>Kick Athletics | Worried your athlete isn't keeping up? Free Game-Day Habits Check</title>
   <meta name="description" content="Know what to feed them and when to pack it. Free day plans for game days, tournament weekends and practice: meal timing, snacks and a packing list built around the food your family eats." />
   <link rel="canonical" href="https://kickathletics.com/" />
   <meta property="og:type" content="website" />
@@ -224,6 +224,46 @@
       #tab-day { display: block !important; }
       .assume[open] ul, .assume ul { display: grid !important; }
     }
+    /* Habits check (concern-led home) */
+    .intro-line { color: #CBD5E6; font-size: 16px; max-width: 640px; margin: 4px 0 6px; }
+    .cards2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .cards2 { grid-template-columns: 1fr 1fr; } }
+    .card-btn { text-align: left; color: var(--text); cursor: pointer; font: inherit; width: 100%; }
+    .card-btn:hover { border-color: var(--accent); }
+    .card-btn .go { font-size: 14px; font-weight: 700; color: var(--accent); }
+    .looks { list-style: none; display: grid; gap: 10px; }
+    @media (min-width: 680px) { .looks { grid-template-columns: 1fr 1fr; } }
+    .looks li { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+    .looks b { display: block; font-size: 15px; margin-bottom: 2px; }
+    .looks span { font-size: 14px; color: var(--muted); }
+    .scope { font-size: 14px; color: #CBD5E6; background: var(--surface); border-left: 3px solid var(--green); border-radius: 8px; padding: 10px 12px; margin-top: 14px; }
+    button.tool-link { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+    .kicker-sm { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); font-weight: 800; margin-bottom: 6px; }
+    .age-chips .chip { min-width: 52px; text-align: center; }
+    .sel { width: 100%; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 16px; color: var(--text); font-family: inherit; }
+    .sum-head h1 { font-size: 26px; font-weight: 900; line-height: 1.15; letter-spacing: -0.3px; margin: 8px 0 6px; }
+    .sum-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+    .sum-block h2 { font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); font-weight: 800; margin-bottom: 8px; }
+    .sum-block p, .sum-block li { font-size: 15px; color: #E5ECF7; }
+    .sum-block .sub { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+    .sum-told { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .sum-told div { font-size: 14px; color: #CBD5E6; }
+    .sum-told b { color: var(--text); font-weight: 700; }
+    .finding + .finding { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
+    .finding h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .finding .act { margin-top: 8px; }
+    .finding .act b { color: var(--accent); }
+    .sum-list { margin: 6px 0 0 18px; display: grid; gap: 6px; }
+    .sum-src { font-size: 13px; color: var(--muted); }
+    .sum-src a { color: var(--muted); }
+    .sum-easy { display: grid; gap: 10px; }
+    .em-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .em-form input { flex: 1 1 220px; min-width: 0; background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 14px; font-size: 16px; color: var(--text); font-family: inherit; }
+    .em-form .btn { flex: 0 0 auto; }
+    @media (max-width: 520px) { .em-form .btn { flex: 1 1 100%; } }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .ex-sum .sum-block { margin-top: 10px; }
+    @media print { #check-view, #emailBlock, #fbBlock { display: none !important; } .sum-block { background: #fff !important; color: #000 !important; border-color: #999 !important; } .sum-block p, .sum-block li, .sum-told div, .sum-told b, .finding h3 { color: #000 !important; } }
   </style>
 </head>
 <body>
@@ -250,14 +290,21 @@
   <main id="home-view">
     <div class="wrap">
       <section class="hero">
-        <div class="eyebrow">For parents of growing athletes</div>
-        <h1>Know what to feed them. Know when to pack it.</h1>
-        <p class="lead">Simple meals, snack timing, and packing lists for game days, tournament weekends, and practice. Built around foods your family actually eats, with guidance to support growth, energy, and recovery.</p>
+        <div class="eyebrow">For parents of athletes ages 6 to 18</div>
+        <h1>Worried your athlete isn't keeping up?</h1>
+        <p class="lead">When other kids seem to pull ahead, it's hard to know what to change. Check your child's food, fluids, sleep and recovery habits, then get a practical place to start.</p>
         <div class="hero-actions">
-          <button type="button" class="btn btn-primary" data-start="" data-cta="hero">Build a free day plan</button>
-          <a class="btn btn-ghost" href="#example">See an example</a>
+          <button type="button" class="btn btn-primary" data-check="" data-cta="hero">Check their game-day habits</button>
+          <a class="btn btn-ghost" href="#example">See an example summary</a>
         </div>
-        <p class="disclose">Start free. Optional planning tools: $29 one-time.</p>
+        <p class="disclose" id="heroNote">Free check. Your summary shows right on the page. No payment and no sign-up needed.</p>
+        <div class="welcome" id="checkBack" hidden>
+          <p id="checkBackText">Your last habits summary is saved in this browser.</p>
+          <div class="acts">
+            <button type="button" class="btn btn-primary btn-small" id="openSummaryBtn">Open my summary</button>
+            <button type="button" class="linkbtn" data-check="" data-cta="retake">Take the check again</button>
+          </div>
+        </div>
         <div class="welcome" id="welcomeBack" hidden>
           <p id="welcomeText"></p>
           <div class="acts">
@@ -267,54 +314,83 @@
         </div>
       </section>
 
-      <section class="sec" id="example" aria-labelledby="exH">
-        <div class="example-head">
-          <h2 id="exH">What a day plan looks like</h2>
-          <span class="tag example">Example</span>
+      <p class="intro-line">Whether you're noticing low energy, inconsistent performances, or less playing time than you'd hoped, start by reviewing the routines around practice and competition.</p>
+
+      <section class="sec" aria-labelledby="famH">
+        <h2 id="famH">Does this sound familiar?</h2>
+        <div class="cards2">
+          <button type="button" class="card card-btn" data-check="energy_out" data-cta="sit_energy"><h3>They fade late in games or practice</h3><p>Strong at the start, running on empty by the end.</p><span class="go">Start the check →</span></button>
+          <button type="button" class="card card-btn" data-check="varies" data-cta="sit_varies"><h3>Great one day, flat the next</h3><p>Their energy or performance swings and you can't tell why.</p><span class="go">Start the check →</span></button>
+          <button type="button" class="card card-btn" data-check="eating_hard" data-cta="sit_eating"><h3>Hard to get food in before sport</h3><p>Nerves, no appetite, or a stomach that doesn't feel right.</p><span class="go">Start the check →</span></button>
+          <button type="button" class="card card-btn" data-check="playing_time" data-cta="sit_playing"><h3>Falling behind or sitting more</h3><p>Other kids seem to be pulling ahead, and you want to help.</p><span class="go">Start the check →</span></button>
         </div>
-        <p class="sub" id="exSub">A sample plan, not yours: soccer game day, 10:00 AM start, home breakfast and packed snacks. Yours is built from your sport, schedule and food.</p>
-        <div class="example-grid">
-          <div>
-            <div class="section-title" style="margin-top:0">When to eat what</div>
-            <ul class="tl" id="exTimeline"></ul>
-          </div>
-          <div>
-            <div class="section-title" style="margin-top:0">Packing checklist</div>
-            <ul class="checklist" id="exPack"></ul>
-          </div>
-        </div>
-        <div style="margin-top:16px"><button type="button" class="btn btn-primary btn-block" data-start="" data-cta="example">Build my free day plan</button></div>
       </section>
 
-      <section class="sec" aria-labelledby="useH">
-        <h2 id="useH">Plan the day in front of you</h2>
-        <p class="sub">Pick the kind of day. The plan changes with it.</p>
-        <div class="cards3">
-          <div class="card"><h3>Tournament weekend</h3><p>Food, fluids, and packing for competition across the weekend.</p><button type="button" class="btn btn-ghost btn-small btn-block" data-start="tournament" data-cta="use_tournament">Plan a weekend</button></div>
-          <div class="card"><h3>Game day</h3><p>A plan for before, during, and after your game, match, meet, or event.</p><button type="button" class="btn btn-ghost btn-small btn-block" data-start="game" data-cta="use_game">Plan a game day</button></div>
-          <div class="card"><h3>Practice, training, or other</h3><p>Everyday meals and snacks around school, workouts, and busy days.</p><button type="button" class="btn btn-ghost btn-small btn-block" data-start="practice" data-cta="use_practice">Plan a practice day</button></div>
+      <section class="sec" aria-labelledby="looksH">
+        <h2 id="looksH">What the check looks at</h2>
+        <p class="sub">Everyday routines your family can see and change.</p>
+        <ul class="looks">
+          <li><b>Food timing</b><span>How long before practice or competition they last ate, and whether it was a meal, a snack or very little.</span></li>
+          <li><b>Drinks</b><span>Whether they have a drinking routine and can get to water during activity.</span></li>
+          <li><b>Sleep</b><span>School-night sleep compared with the CDC's recommendation for their age.</span></li>
+          <li><b>Rest</b><span>How many days a week have organized sport.</span></li>
+          <li><b>Real-life food</b><span>Home cooking, packed snacks, drive-thru, restaurants, hotel breakfast or the snack bar.</span></li>
+        </ul>
+        <p class="scope">The check reviews routines you report. It doesn't measure readiness, predict performance or tell you why your child plays less. If your answers don't point to a habit, the summary says so.</p>
+      </section>
+
+      <section class="sec" id="example" aria-labelledby="exH">
+        <div class="example-head">
+          <h2 id="exH">An example summary</h2>
+          <span class="tag example">Example</span>
         </div>
+        <p class="sub">Made-up answers: a 12-year-old soccer player who loses energy late in practice, eats lunch at noon and practices at 5 with no snack in between.</p>
+        <div id="exSummary"></div>
+        <p class="scope">Playing time also depends on skill development, team role, and coaching decisions. This check focuses on everyday routines your family can review.</p>
+        <div style="margin-top:16px"><button type="button" class="btn btn-primary btn-block" data-check="" data-cta="example">Check my athlete's habits</button></div>
       </section>
 
       <section class="sec" aria-labelledby="howH">
         <h2 id="howH">How it works</h2>
         <ol class="steps" style="margin-top:14px">
-          <li><div><b>Pick the sport and the day</b><span>19 sports, from soccer and swimming to golf and dance.</span></div></li>
-          <li><div><b>Add the timing and where food comes from</b><span>Start time if you know it, plus home cooking, packed snacks, drive-thru, hotel breakfast or the snack bar.</span></div></li>
-          <li><div><b>Get your day plan</b><span>When to eat what, a packing checklist and easy swaps. Print it or text it to the team. No email needed.</span></div></li>
+          <li><div><b>Tell us what you're noticing</b><span>Low energy, ups and downs, trouble eating before sport, or falling behind.</span></div></li>
+          <li><div><b>Answer a few questions about routines</b><span>Age, sport, food timing, drinks, sleep and rest. "Not sure" is always an option. No name or weight needed.</span></div></li>
+          <li><div><b>Get a summary you can use</b><span>What you told us, a habit worth reviewing if there is one, a next step that fits your family's food, and what the check can't tell you.</span></div></li>
         </ol>
       </section>
 
+      <section class="sec" id="tools" aria-labelledby="toolsH">
+        <h2 id="toolsH">Free tools to make the next step easy</h2>
+        <p class="sub">No sign-up needed.</p>
+        <div class="tools">
+          <button type="button" class="tool-link" data-start="" data-cta="tools_dayplan"><b>Free day plan</b><span>When to eat what and a packing list for a game day, tournament weekend or practice, in 19 sports.</span></button>
+          <a class="tool-link" href="tournament-packing-list/"><b>Tournament packing planner</b><span>A cooler checklist with amounts for your number of games and gaps.</span></a>
+          <a class="tool-link" href="/hydration-calculator/"><b>Hydration calculator</b><span>Water amounts for game day. Uses weight and age.</span></a>
+          <a class="tool-link" href="/tournament-day-fuel-plan/"><b>Tournament Day Fuel Plan (PDF)</b><span>A printable plan for the cooler lid.</span></a>
+        </div>
+      </section>
+
+      <section class="sec" id="about" aria-labelledby="aboutH">
+        <h2 id="aboutH">Who's behind this</h2>
+        <p class="sub" style="color:#CBD5E6">Kick Athletics is a small, independent website for sports parents. The check and the guides are written by the Kick Athletics team from public guidance by the American Academy of Pediatrics and the CDC.</p>
+        <p class="sub"><b style="color:#CBD5E6">Review status:</b> the check's rules and our guides have not been reviewed by a registered dietitian or pediatrician. They are general information for healthy kids, not medical or nutrition advice. If your athlete has a medical condition, a food allergy, or a concern about eating or weight, follow their doctor's advice.</p>
+        <ul class="facts">
+          <li><a href="https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Sports-Nutrition-for-Busy-Families-and-Busy-Lifestyles.aspx" target="_blank" rel="noopener">American Academy of Pediatrics: Sports nutrition for busy families</a></li>
+          <li><a href="https://www.healthychildren.org/English/healthy-living/sports/Pages/Parenting-an-Athlete.aspx" target="_blank" rel="noopener">American Academy of Pediatrics: Parenting an athlete</a></li>
+          <li><a href="https://www.cdc.gov/healthy-schools/sleep/" target="_blank" rel="noopener">CDC: Sleep and health, recommended hours by age</a></li>
+        </ul>
+        <p class="sub">Questions or corrections: <a href="mailto:hello@kickathletics.com">hello@kickathletics.com</a>.</p>
+      </section>
+
       <section class="sec" id="pricing" aria-labelledby="priceH">
-        <h2 id="priceH">What's free and what's $29</h2>
-        <p class="sub">The day plan is free. The Season Pass adds planning tools for the whole week.</p>
+        <h2 id="priceH">Optional: the Season Pass, $29</h2>
+        <p class="sub">The check and the day plan are free. The Season Pass adds planning tools for the whole week.</p>
         <table class="compare">
           <thead><tr><th scope="col">Feature</th><th scope="col" class="c">Free</th><th scope="col" class="c">Season Pass</th></tr></thead>
           <tbody>
-            <tr><td>Day plan: when to eat what, for your sport and schedule</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
-            <tr><td>Packing checklist with amounts</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+            <tr><td>Game-Day Habits Check and summary</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+            <tr><td>Day plan: when to eat what, plus a packing checklist with amounts</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
             <tr><td>Food swaps for home, packed, drive-thru, hotel and snack-bar days</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
-            <tr><td>Print and share your plan</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
             <tr><td>Packing planner, hydration calculator and all guides</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
             <tr><td>Estimated daily carb, protein and fluid ranges for your athlete's age and weight</td><td class="c no">–</td><td class="c yes">✓</td></tr>
             <tr><td>7-day meal plan for game, practice and recovery days</td><td class="c no">–</td><td class="c yes">✓</td></tr>
@@ -324,39 +400,22 @@
         <ul class="facts">
           <li>$29, paid once through Stripe. No subscription and no recurring charge.</li>
           <li>Access is saved in the browser you buy on. Use the same phone and browser to come back to it.</li>
-          <li id="restore">Bought on another phone or browser, or cleared your history? Email <a href="mailto:hello@kickathletics.com?subject=Restore%20my%20Season%20Pass">hello@kickathletics.com</a> with the email you paid with and we'll get you back in.</li>
+          <li id="restore">Already a customer? Bought on another phone or browser, or cleared your history? Email <a href="mailto:hello@kickathletics.com?subject=Restore%20my%20Season%20Pass">hello@kickathletics.com</a> with the email you paid with and we'll get you back in.</li>
         </ul>
-      </section>
-
-      <section class="sec" id="tools" aria-labelledby="toolsH">
-        <h2 id="toolsH">Free tools</h2>
-        <p class="sub">No sign-up needed.</p>
-        <div class="tools">
-          <a class="tool-link" href="tournament-packing-list/"><b>Tournament packing planner</b><span>A cooler checklist with amounts for your number of games and gaps.</span></a>
-          <a class="tool-link" href="/hydration-calculator/"><b>Hydration calculator</b><span>How much water and sports drink for game day.</span></a>
-          <a class="tool-link" href="/team-snack-sheet/"><b>Team snack sheet</b><span>A one-page plan for the team snack rotation.</span></a>
-          <a class="tool-link" href="/tournament-day-fuel-plan/"><b>Tournament Day Fuel Plan (PDF)</b><span>A printable one-page plan for the cooler lid.</span></a>
-        </div>
-      </section>
-
-      <section class="sec" id="about" aria-labelledby="aboutH">
-        <h2 id="aboutH">About Kick Athletics</h2>
-        <p class="sub" style="color:#CBD5E6">Kick Athletics is a small, independent website for sports parents. We turn general food guidance for healthy, active kids into practical plans: what to serve, when to serve it, and what to pack.</p>
-        <p class="sub">Our plans and guides are general information, not medical or nutrition advice, and they have not been reviewed by a registered dietitian. Every child is different. If your athlete has a medical condition, a food allergy, or a concern about eating or weight, follow the advice of their doctor or a registered dietitian. Questions or corrections: <a href="mailto:hello@kickathletics.com">hello@kickathletics.com</a>.</p>
       </section>
 
       <section class="sec" aria-labelledby="faqH">
         <h2 id="faqH">Questions</h2>
-        <details class="faq"><summary>Is the day plan really free?</summary><p>Yes. You get the full day plan, packing checklist, swaps, print and share without paying or giving an email. The $29 Season Pass is optional.</p></details>
-        <details class="faq"><summary>Which sports does it cover?</summary><p>Baseball, softball, basketball, soccer, volleyball, swimming, diving, golf, football, hockey, lacrosse, tennis, track and field, cross country, wrestling, gymnastics, cheer, dance, and other or multiple sports. Timing and wording change with the sport; the food guidance is general for all of them.</p></details>
-        <details class="faq"><summary>What ages is it for?</summary><p>The day plan works for any school-age athlete. The Season Pass daily ranges accept ages 7 to 19. They are general estimates from your athlete's weight and type of day, not a prescription, and they do not restrict calories.</p></details>
-        <details class="faq"><summary>What happens to my answers?</summary><p>Your answers are saved only in this browser so you can come back to your plan. We use Google Analytics and the Meta pixel to count visits and plan starts. We do not send your athlete's name, age, weight or health answers to them. Shared plan links include the sport and schedule, never the name.</p></details>
-        <details class="faq"><summary>How do I get my Season Pass on another phone?</summary><p>Email <a href="mailto:hello@kickathletics.com?subject=Restore%20my%20Season%20Pass">hello@kickathletics.com</a> with the email you used at checkout.</p></details>
+        <details class="faq"><summary>Is the check really free?</summary><p>Yes. The check, your summary and the day plan are free, with no payment and no sign-up. The $29 Season Pass is optional.</p></details>
+        <details class="faq"><summary>What can't the check tell me?</summary><p>It reviews routines you report. It can't measure how ready your child is, find the cause of tiredness, or explain coaching decisions. If something seems medical, like dizziness, chest pain or tiredness that lasts for weeks, it sends you to their doctor instead of giving a food plan.</p></details>
+        <details class="faq"><summary>What ages is it for?</summary><p>The check and the day plan are for athletes ages 6 to 18, and the advice changes with age. The Season Pass daily ranges currently accept ages 7 to 19 and are general estimates from weight and type of day, not a prescription.</p></details>
+        <details class="faq"><summary>Which sports does it cover?</summary><p>Baseball, softball, basketball, soccer, volleyball, swimming, diving, golf, football, hockey, lacrosse, tennis, track and field, cross country, wrestling, gymnastics, cheer, dance, and other or multiple sports.</p></details>
+        <details class="faq"><summary>What happens to my answers?</summary><p>Your answers are saved only in this browser so you can come back to your summary. We count visits and how many people finish the check with Google Analytics and the Meta pixel. We never send your child's age, health answers or name to them.</p></details>
+        <details class="faq"><summary>I already bought the Season Pass. Where is it?</summary><p>On the phone and browser you bought it on, it opens automatically. On another device, email <a href="mailto:hello@kickathletics.com?subject=Restore%20my%20Season%20Pass">hello@kickathletics.com</a> with the email you used at checkout.</p></details>
         <details class="faq"><summary>Refunds or other questions?</summary><p>Email <a href="mailto:hello@kickathletics.com">hello@kickathletics.com</a>.</p></details>
       </section>
     </div>
 
-    <div class="narrow no-print"><div data-fuel-signup data-place="home" data-theme="dark"></div></div>
 
     <nav class="site-guides" aria-label="Free guides">
       <strong>Free guides for sports parents</strong>
@@ -415,6 +474,99 @@
       <a href="/articles/is-chocolate-milk-good-after-sports/">Chocolate milk after sports</a>
       <a href="/articles/nut-free-team-snacks/">Nut-free team snacks</a>
     </nav>
+  </main>
+
+  <!-- ============================ HABITS CHECK ============================ -->
+  <main id="check-view" class="narrow quiz" hidden>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="cProgress"></div></div>
+
+    <section class="screen" id="c-1" aria-labelledby="c1h">
+      <div class="kicker-sm">Game-Day Habits Check</div>
+      <h1 id="c1h">What are you most concerned about?</h1>
+      <p class="context">Pick the one that fits best. You can change it later.</p>
+      <div class="option-list" id="cConcern" role="radiogroup" aria-labelledby="c1h"></div>
+      <p class="error-msg" id="cerr-1" role="alert">Pick the one that fits best to continue.</p>
+      <div class="btn-row"><button type="button" class="btn btn-primary" data-cnext="1">Continue →</button></div>
+    </section>
+
+    <section class="screen" id="c-2" aria-labelledby="c2h">
+      <h1 id="c2h">Who are we checking for?</h1>
+      <p class="context">No name or weight needed.</p>
+      <div class="active-athlete" id="cActive" hidden><span id="cActiveText"></span><button type="button" class="linkbtn" data-creset>Start over</button></div>
+      <div class="field"><span class="flabel" id="cAgeL">Age</span><div class="chips age-chips" id="cAge" role="radiogroup" aria-labelledby="cAgeL"></div></div>
+      <div class="field"><span class="flabel" id="cSportL">Sport</span>
+        <div class="chips" id="cSport" role="radiogroup" aria-labelledby="cSportL"></div>
+        <label class="flabel" for="cSportMore" style="margin:12px 0 6px;font-weight:600">More sports</label>
+        <select id="cSportMore" class="sel"><option value="">Choose another sport</option></select>
+      </div>
+      <div class="field"><span class="flabel" id="cSetL">Which setting worries you most?</span><div class="option-list" id="cSetting" role="radiogroup" aria-labelledby="cSetL"></div></div>
+      <div class="field"><span class="flabel" id="cLenL">How long does a typical session last?</span><div class="chips" id="cLength" role="radiogroup" aria-labelledby="cLenL"></div></div>
+      <p class="error-msg" id="cerr-2" role="alert">Pick an age, a sport, a setting and a length to continue.</p>
+      <div class="btn-row"><button type="button" class="btn-back" data-cback="2" aria-label="Back">←</button><button type="button" class="btn btn-primary" data-cnext="2">Continue →</button></div>
+    </section>
+
+    <section class="screen" id="c-3" aria-labelledby="c3h">
+      <h1 id="c3h">What happens with food and drinks?</h1>
+      <p class="context" id="c3ctx">Think about a typical session. "Not sure" is fine.</p>
+      <div class="field"><span class="flabel" id="cLastL">When did they last eat before it?</span><div class="chips" id="cLastAte" role="radiogroup" aria-labelledby="cLastL"></div></div>
+      <div class="field"><span class="flabel" id="cWhatL">What was it, roughly?</span><div class="chips" id="cAteWhat" role="radiogroup" aria-labelledby="cWhatL"></div></div>
+      <div class="field"><span class="flabel" id="cDrL">Do they have a usual drinking routine before and during activity?</span><div class="chips" id="cDrinkRoutine" role="radiogroup" aria-labelledby="cDrL"></div></div>
+      <div class="field"><span class="flabel" id="cDaL">Are drinks and breaks available during the activity?</span><div class="chips" id="cDrinkAccess" role="radiogroup" aria-labelledby="cDaL"></div></div>
+      <p class="error-msg" id="cerr-3" role="alert">Answer each question, or pick "Not sure".</p>
+      <div class="btn-row"><button type="button" class="btn-back" data-cback="3" aria-label="Back">←</button><button type="button" class="btn btn-primary" data-cnext="3">Continue →</button></div>
+    </section>
+
+    <section class="screen" id="c-4" aria-labelledby="c4h">
+      <h1 id="c4h">What does recovery look like?</h1>
+      <p class="context">Sleep and rest days matter as much as food.</p>
+      <div class="field"><span class="flabel" id="cSlL">Usual sleep on a school night</span><div class="chips" id="cSleep" role="radiogroup" aria-labelledby="cSlL"></div></div>
+      <div class="field"><span class="flabel" id="cDyL">Days with organized sport in a typical week</span><div class="chips" id="cDays" role="radiogroup" aria-labelledby="cDyL"></div></div>
+      <div class="field"><span class="flabel" id="cFlL">Has any of these happened recently? <span class="hint">(choose all that apply)</span></span><div class="option-list" id="cFlags" role="group" aria-labelledby="cFlL"></div></div>
+      <div class="field"><span class="flabel" id="cCoL">Do they have a food allergy, diabetes, or another condition that affects what they eat or drink?</span><div class="chips" id="cCondition" role="radiogroup" aria-labelledby="cCoL"></div></div>
+      <p class="error-msg" id="cerr-4" role="alert">Answer each question, or pick "Not sure" or "None of these".</p>
+      <div class="btn-row"><button type="button" class="btn-back" data-cback="4" aria-label="Back">←</button><button type="button" class="btn btn-primary" data-cnext="4">Continue →</button></div>
+    </section>
+
+    <section class="screen" id="c-5" aria-labelledby="c5h">
+      <h1 id="c5h">What's realistic for your family?</h1>
+      <p class="context">Where does their food usually come from on busy sport days? Choose all that apply. Ideas in your summary will fit.</p>
+      <div class="option-list" id="cFood" role="group" aria-labelledby="c5h"></div>
+      <p class="error-msg" id="cerr-5" role="alert">Choose at least one, or pick "A mix / not sure".</p>
+      <div class="btn-row"><button type="button" class="btn-back" data-cback="5" aria-label="Back">←</button><button type="button" class="btn btn-primary" data-cnext="5">See my summary →</button></div>
+    </section>
+  </main>
+
+  <!-- ============================ SUMMARY ============================ -->
+  <main id="summary-view" class="narrow plan" hidden>
+    <div class="shared-note no-print" id="cLinkNote" hidden>Opened from a summary link. These answers aren't saved in this browser. <button type="button" class="linkbtn" data-check="" data-cta="link_retake" style="color:var(--accent)">Take the check yourself</button></div>
+    <div id="sumBody"></div>
+
+    <section class="sum-block no-print" id="emailBlock" hidden aria-labelledby="emH">
+      <h2 id="emH">Send me their habits summary</h2>
+      <p class="sub">Get the routines worth reviewing, a practical next step, and food or hydration ideas that fit your day. We'll also send one follow-up a few days later to ask how it went. Unsubscribe anytime.</p>
+      <form id="emailForm" class="em-form" novalidate>
+        <label class="sr" for="emInput">Your email</label>
+        <input type="email" id="emInput" placeholder="Your email" autocomplete="email" required />
+        <button type="submit" class="btn btn-primary" id="emBtn">Get my free summary</button>
+      </form>
+      <p class="fine" id="emMsg">We'll email only your summary, the follow-up, and occasional tips for sports parents. Your child's name is never asked for.</p>
+    </section>
+
+    <section class="sum-block no-print" id="fbBlock" aria-labelledby="fbH">
+      <h2 id="fbH" style="font-size:17px">Did this give you a useful place to start?</h2>
+      <div class="chips" id="fbChips" style="margin-top:10px">
+        <button type="button" class="chip" data-fb="yes" aria-pressed="false">Yes</button>
+        <button type="button" class="chip" data-fb="partly" aria-pressed="false">Partly</button>
+        <button type="button" class="chip" data-fb="no" aria-pressed="false">No</button>
+      </div>
+      <p class="fine" id="fbThanks" hidden>Thanks. Want to tell us more? <a href="mailto:hello@kickathletics.com?subject=Habits%20check%20feedback">Email a comment</a> (optional).</p>
+    </section>
+
+    <div class="plan-actions no-print">
+      <button type="button" class="btn btn-ghost btn-small" id="cPrint">Print</button>
+      <button type="button" class="btn btn-ghost btn-small" data-cedit>Edit answers</button>
+      <button type="button" class="linkbtn" data-creset>Start over</button>
+    </div>
   </main>
 
   <!-- ============================ QUIZ ============================ -->
@@ -606,6 +758,7 @@
 
   <script src="kick-sports.js"></script>
   <script src="kick-plan.js"></script>
+  <script src="habits-check.js"></script>
   <script>
   (function () {
     // =====================================================================
@@ -626,7 +779,7 @@
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', META_PIXEL_ID); fbq('track', 'PageView');
     }
-    var SAFE_KEYS = ['sport', 'plan_type', 'step', 'step_name', 'method', 'cta', 'source', 'value', 'currency', 'transaction_id', 'tab', 'food_count'];
+    var SAFE_KEYS = ['sport', 'plan_type', 'step', 'step_name', 'method', 'cta', 'source', 'value', 'currency', 'transaction_id', 'tab', 'food_count', 'result_state', 'entry'];
     function track(name, params, done) {
       params = params || {};
       var clean = {};
@@ -639,7 +792,7 @@
         gtag('event', name, p);
       } catch (e) {}
       try {
-        if (window.fbq) {
+        if (window.fbq && name.indexOf('check_') !== 0) {
           if (name === 'day_plan_view') fbq('track', 'Lead', { content_name: 'Day plan' });
           else if (name === 'begin_checkout') fbq('track', 'InitiateCheckout', { value: 29, currency: 'USD' });
           else if (name === 'purchase') fbq('track', 'Purchase', { value: 29, currency: 'USD' }, clean.transaction_id ? { eventID: clean.transaction_id } : undefined);
@@ -1170,11 +1323,6 @@
     // =====================================================================
     // HOME
     // =====================================================================
-    function renderExample() {
-      var ex = KickPlan.build({ sport: 'soccer', plan: 'game', count: 1, time: '10:00', wx: 'cool', food: ['home', 'packed'] });
-      renderTimeline($('exTimeline'), { timeline: ex.timeline.slice(0, 6) });
-      renderChecklist($('exPack'), ex.food.slice(0, 6), 'ex', false);
-    }
     function paintHome() {
       var has = state.done && state.sport && state.plan;
       $('welcomeBack').hidden = !has;
@@ -1184,7 +1332,7 @@
       }
     }
     function goHome(hash) {
-      show('home-view'); paintHome();
+      show('home-view'); paintHome(); paintCheckBack();
       if (hash) { var el = document.querySelector(hash); if (el) setTimeout(function () { el.scrollIntoView(); }, 0); }
       else window.scrollTo(0, 0);
     }
@@ -1216,10 +1364,282 @@
     $('editPlanBtn').addEventListener('click', function () { goStep(1); });
 
     // =====================================================================
+    // GAME-DAY HABITS CHECK (rules in habits-check.js)
+    // Answers stay in this browser. Analytics get the step, the result state
+    // and the sport only: never age, answers, flags or conditions, and never
+    // anything to the Meta pixel.
+    // =====================================================================
+    var KC = window.KickCheck;
+    // Email delivery stays off until the Kit summary email is set up and
+    // tested end to end. While false the page promises no email.
+    var EMAIL_LIVE = false;
+    var KIT_FORM_ID = '';
+    views.push('check-view', 'summary-view');
+    var CSINGLE = { concern: 'cConcern', setting: 'cSetting', length: 'cLength', lastAte: 'cLastAte', ateWhat: 'cAteWhat', drinkRoutine: 'cDrinkRoutine', drinkAccess: 'cDrinkAccess', sleep: 'cSleep', days: 'cDays', condition: 'cCondition' };
+    var CMULTI = { flags: 'cFlags', food: 'cFood' };
+    var CLIST = { concern: 1, setting: 1, flags: 1, food: 1 }; // drawn as big options, the rest as chips
+    var CNEED = { 1: ['concern'], 2: ['age', 'sport', 'setting', 'length'], 3: ['lastAte', 'ateWhat', 'drinkRoutine', 'drinkAccess'], 4: ['sleep', 'days', 'flags', 'condition'], 5: ['food'] };
+    var CNAMES = { 1: 'concern', 2: 'athlete', 3: 'food_drinks', 4: 'recovery', 5: 'food_sources' };
+    function ca() { if (!state.check || typeof state.check !== 'object') state.check = { a: {}, done: false }; if (!state.check.a) state.check.a = {}; return state.check.a; }
+    function cTerms(a) { return KickSports.get(a.sport || '').terms; }
+    function cOpt(key, val, text, on, multi) {
+      if (CLIST[key]) return '<button type="button" class="option' + (multi ? ' multi' : '') + '" data-ck="' + key + '" data-cv="' + esc(val) + '" aria-pressed="' + on + '"><span class="tick"></span><span>' + esc(text) + '</span></button>';
+      return '<button type="button" class="chip" data-ck="' + key + '" data-cv="' + esc(val) + '" aria-pressed="' + on + '">' + esc(text) + '</button>';
+    }
+    function cLabel(key, v, a) {
+      if (key === 'setting' && v === 'game' && a.sport) { var d = cTerms(a).day; return d.charAt(0).toUpperCase() + d.slice(1); }
+      return KC.label(key, v);
+    }
+    function cPaint(key) {
+      var a = ca();
+      if (CSINGLE[key]) $(CSINGLE[key]).innerHTML = KC.Q[key].map(function (o) { return cOpt(key, o[0], cLabel(key, o[0], a), a[key] === o[0], false); }).join('');
+      if (CMULTI[key]) $(CMULTI[key]).innerHTML = KC.Q[key].map(function (o) { return cOpt(key, o[0], o[1], (a[key] || []).indexOf(o[0]) >= 0, true); }).join('');
+    }
+    function cPaintAge() {
+      var a = ca(), h = '';
+      for (var i = 6; i <= 18; i++) h += '<button type="button" class="chip" data-ck="age" data-cv="' + i + '" aria-pressed="' + (a.age === i) + '">' + i + '</button>';
+      $('cAge').innerHTML = h;
+    }
+    function cPaintSport() {
+      var a = ca();
+      var common = KickSports.list.filter(function (s) { return s.common; });
+      var cur = a.sport && KickSports.get(a.sport);
+      var list = common.slice(); if (cur && !cur.common) list.push(cur);
+      $('cSport').innerHTML = list.map(function (s) { return '<button type="button" class="chip" data-ck="sport" data-cv="' + s.id + '" aria-pressed="' + (a.sport === s.id) + '">' + esc(s.name) + '</button>'; }).join('');
+      var rest = KickSports.list.filter(function (s) { return !s.common; });
+      $('cSportMore').innerHTML = '<option value="">Choose another sport</option>' + rest.map(function (s) { return '<option value="' + s.id + '"' + (a.sport === s.id ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('');
+    }
+    function cPaintStep(n) {
+      var a = ca();
+      if (n === 1) cPaint('concern');
+      if (n === 2) {
+        cPaintAge(); cPaintSport(); cPaint('setting'); cPaint('length');
+        var has = state.check.done && a.age && a.sport;
+        $('cActive').hidden = !has;
+        if (has) $('cActiveText').textContent = 'Your last answers are filled in: age ' + a.age + ', ' + KickSports.get(a.sport).name + '.';
+      }
+      if (n === 3) {
+        ['lastAte', 'ateWhat', 'drinkRoutine', 'drinkAccess'].forEach(cPaint);
+        var T = cTerms(a);
+        $('c3ctx').textContent = 'Think about a typical ' + (a.setting === 'practice' ? 'practice or training session' : a.setting === 'tournament' ? 'tournament ' + T.unit : T.day) + '. "Not sure" is fine.';
+      }
+      if (n === 4) { ['sleep', 'days', 'flags', 'condition'].forEach(cPaint); }
+      if (n === 5) cPaint('food');
+    }
+    var cAt = 0;
+    function cStep(n, fromPop) {
+      show('check-view');
+      cAt = n;
+      [].forEach.call(document.querySelectorAll('#check-view .screen'), function (s) { s.classList.remove('active'); });
+      $('c-' + n).classList.add('active');
+      $('cProgress').style.width = (n * 20) + '%';
+      $('cerr-' + n).style.display = 'none';
+      cPaintStep(n);
+      if (!fromPop) { try { history.pushState({ kc: n }, '', location.pathname + location.search); } catch (e) {} }
+      window.scrollTo(0, 0);
+      var h = $('c-' + n).querySelector('h1');
+      if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function cValid(n) {
+      var a = ca();
+      return CNEED[n].every(function (k) { var v = a[k]; return Array.isArray(v) ? v.length > 0 : (v !== undefined && v !== null && v !== ''); });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ck]');
+      if (b && $('check-view').contains(b)) {
+        var a = ca(), k = b.getAttribute('data-ck'), v = b.getAttribute('data-cv');
+        if (k === 'age') a.age = parseInt(v, 10);
+        else if (CMULTI[k]) {
+          var cur = (a[k] || []).slice(), excl = k === 'flags' ? 'none' : 'mix';
+          var i = cur.indexOf(v);
+          if (i >= 0) cur.splice(i, 1);
+          else if (v === excl) cur = [v];
+          else { cur = cur.filter(function (x) { return x !== excl; }); cur.push(v); }
+          a[k] = cur;
+        } else a[k] = v;
+        if (k === 'sport') { $('cSportMore').value = KickSports.get(v).common ? '' : v; }
+        save();
+        if (k === 'age') cPaintAge(); else if (k === 'sport') { cPaintSport(); cPaint('setting'); } else cPaint(k);
+        $('cerr-' + cAt).style.display = 'none';
+        var again = document.querySelector('#check-view [data-ck="' + k + '"][data-cv="' + v + '"]');
+        if (again) try { again.focus({ preventScroll: true }); } catch (err) {}
+        return;
+      }
+      var nx = e.target.closest('[data-cnext]');
+      if (nx) {
+        var n = parseInt(nx.getAttribute('data-cnext'), 10);
+        if (!cValid(n)) { $('cerr-' + n).style.display = 'block'; return; }
+        track('check_step', { step: n, step_name: CNAMES[n] });
+        if (n < 5) cStep(n + 1);
+        else cFinish();
+        return;
+      }
+      var bk = e.target.closest('[data-cback]');
+      if (bk) { history.back(); return; }
+      var st = e.target.closest('[data-check]');
+      if (st) {
+        e.preventDefault();
+        var preset = st.getAttribute('data-check');
+        var a2 = ca();
+        if (preset) a2.concern = preset;
+        save();
+        track('check_start', { cta: st.getAttribute('data-cta') || '', entry: preset ? 'situation' : 'general' });
+        cStep(preset ? 2 : 1);
+        return;
+      }
+      if (e.target.closest('[data-cedit]')) { cStep(1); return; }
+      if (e.target.closest('[data-creset]')) {
+        if (!confirm('Start the check over? This clears your check answers in this browser. A Season Pass stays active.')) return;
+        state.check = { a: {}, done: false }; save(); cStep(1);
+        return;
+      }
+      var fb = e.target.closest('[data-fb]');
+      if (fb) {
+        [].forEach.call(document.querySelectorAll('[data-fb]'), function (x) { x.setAttribute('aria-pressed', String(x === fb)); });
+        $('fbThanks').hidden = false;
+        track('check_feedback', { value: fb.getAttribute('data-fb') });
+        return;
+      }
+      var ct = e.target.closest('[data-ctool]');
+      if (ct) {
+        var kind = ct.getAttribute('data-ctool');
+        track('check_tool', { cta: kind });
+        if (kind === 'dayplan') {
+          e.preventDefault();
+          var a3 = sumAnswers || ca();
+          if (a3.sport) state.sport = KickSports.normalize(a3.sport);
+          state.plan = a3.setting === 'tournament' ? 'tournament' : a3.setting === 'game' ? 'game' : 'practice';
+          if (state.plan !== 'practice') state.other = '';
+          state.count = 0; state.done = false; save();
+          shared = null; started = true;
+          track('quiz_start', { sport: state.sport, source: 'habits_check' });
+          goStep(state.sport ? 2 : 1);
+        }
+        if (kind === 'pass') { e.preventDefault(); track('check_pass_interest', { cta: 'summary' }); goHome('#pricing'); }
+        return;
+      }
+    });
+    $('cSportMore').addEventListener('change', function () {
+      if (!this.value) return;
+      ca().sport = this.value; save(); cPaintSport(); cPaint('setting'); $('cerr-2').style.display = 'none';
+    });
+    window.addEventListener('popstate', function (e) {
+      var s = e.state || {};
+      if (s.kc === 'sum') { if (state.check && state.check.done) { sumAnswers = state.check.a; cShowSummary(false, true); } else goHome(''); return; }
+      if (typeof s.kc === 'number') { cStep(s.kc, true); return; }
+      if (!$('check-view').hidden || !$('summary-view').hidden) goHome('');
+    });
+
+    function cFinish() {
+      state.check.done = true; state.check.at = Date.now(); save();
+      sumAnswers = state.check.a;
+      var r = KC.evaluate(sumAnswers);
+      track('check_complete', { result_state: r.state, sport: sumAnswers.sport });
+      cShowSummary(false);
+    }
+
+    // ---- summary ----
+    var sumAnswers = null;
+    function li(t) { return '<li>' + esc(t) + '</li>'; }
+    function sumHTML(a, opt) {
+      opt = opt || {};
+      var r = KC.evaluate(a);
+      var h = '';
+      h += '<div class="sum-head">' + (opt.example ? '<span class="tag example">Example: fictional answers</span>' : '<div class="kicker-sm">Your Game-Day Habits summary</div>') +
+        (opt.example ? '<h3 style="font-size:22px;font-weight:900;margin:8px 0 4px">' + esc(r.headline) + '</h3>' : '<h1>' + esc(r.headline) + '</h1>') + '</div>';
+      h += '<section class="sum-block"><h2>What you told us</h2><div class="sum-told">' + r.told.map(function (t) { return '<div><b>' + esc(t[0]) + ':</b> ' + esc(t[1]) + '</div>'; }).join('') + '</div></section>';
+      h += '<section class="sum-block"><h2>' + (r.state === 'habit' ? (r.findings.length > 1 ? 'Habits to review' : 'A habit to review') : r.state === 'clinical' ? 'First, a health check' : 'What we found') + '</h2>' +
+        r.findings.map(function (f) { return '<div class="finding"><h3>' + esc(f.title) + '</h3><p>' + esc(f.why) + '</p></div>'; }).join('') + '</section>';
+      h += '<section class="sum-block"><h2>What to try next</h2><p>' + esc(r.next) + '</p>';
+      if (r.state === 'habit' && r.findings[1] && r.findings[1].action !== r.next) h += '<p class="finding act"><b>Also:</b> ' + esc(r.findings[1].action) + '</p>';
+      if (r.ideas.length) h += '<p style="margin-top:10px"><b>Ideas that fit where your food comes from:</b></p><ul class="sum-list">' + r.ideas.map(li).join('') + '</ul>';
+      h += '</section>';
+      if (!opt.example && r.state !== 'clinical') {
+        var T = KickSports.get(a.sport || '');
+        var drinkFinding = r.rulesUsed.some(function (id) { return /drink/.test(id); });
+        var easy = '<button type="button" class="tool-link" data-ctool="dayplan"><b>Free day plan for ' + esc(a.setting === 'practice' ? 'practice days' : a.setting === 'tournament' ? 'a tournament weekend' : T.terms.day + 's') + '</b><span>When to eat what, a packing list and easy swaps' + (a.sport ? ' for ' + esc(T.name.toLowerCase()) : '') + '.</span></button>';
+        if (a.setting === 'tournament' || a.setting === 'game') easy += '<a class="tool-link" href="tournament-packing-list/" data-ctool="packing"><b>Packing planner</b><span>A cooler checklist with amounts for your number of ' + esc(T.terms.units) + '.</span></a>';
+        if (drinkFinding) easy += '<a class="tool-link" href="/hydration-calculator/" data-ctool="hydration"><b>Hydration calculator</b><span>Water amounts for game day. It asks for weight and age.</span></a>';
+        h += '<section class="sum-block no-print"><h2>Make it easy</h2><div class="sum-easy">' + easy + '</div>' +
+          (state.unlocked ? '<p class="fine" style="margin-top:10px">Your Season Pass is active in this browser. Open the day plan for the full weekend plans and shopping lists.</p>'
+            : '<p class="fine" style="margin-top:12px">Optional: the <a href="#pricing" data-ctool="pass">$29 Season Pass</a> adds full tournament weekend plans, store shopping lists and printable cards. The check and the day plan stay free.</p>') + '</section>';
+      }
+      h += '<section class="sum-block"><h2>What remains uncertain</h2><p>' + esc(r.notice) + '</p>' + (r.other.length ? '<ul class="sum-list">' + r.other.map(li).join('') + '</ul>' : '') +
+        '<p class="sum-src" style="margin-top:12px">Based on: ' + r.sources.map(function (s) { return '<a href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>'; }).join('; ') + '. ' + esc(r.reviewNote) + ' This is general information, not medical advice.</p></section>';
+      return { html: h, r: r };
+    }
+    function cShowSummary(fromLink, fromPop) {
+      var out = sumHTML(sumAnswers);
+      $('sumBody').innerHTML = out.html;
+      $('cLinkNote').hidden = !fromLink;
+      $('emailBlock').hidden = !(EMAIL_LIVE && !fromLink);
+      $('fbBlock').hidden = !!fromLink;
+      [].forEach.call(document.querySelectorAll('[data-fb]'), function (x) { x.setAttribute('aria-pressed', 'false'); });
+      $('fbThanks').hidden = true;
+      $('emMsg').textContent = "We'll email only your summary, the follow-up, and occasional tips for sports parents. Your child's name is never asked for.";
+      show('summary-view');
+      if (!fromPop && !fromLink) { try { history.pushState({ kc: 'sum' }, '', location.pathname); } catch (e) {} }
+      window.scrollTo(0, 0);
+      var h = $('sumBody').querySelector('h1');
+      if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    $('cPrint').addEventListener('click', function () { track('check_print', {}); window.print(); });
+    $('openSummaryBtn').addEventListener('click', function () { sumAnswers = state.check.a; track('check_return', {}); cShowSummary(false); });
+
+    // ---- emailed copy (only when EMAIL_LIVE) ----
+    var emSent = {};
+    $('emailForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var em = ($('emInput').value || '').trim();
+      var msg = $('emMsg');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = 'Please check the email address and try again.'; $('emInput').focus(); return; }
+      if (emSent[em.toLowerCase()]) { msg.textContent = 'You already asked for this summary at that address. If it has not arrived in a few minutes, check spam or promotions.'; return; }
+      var r = KC.evaluate(sumAnswers);
+      var first = r.findings[0] || {};
+      var fields = {
+        kick_check_concern: r.concern,
+        kick_check_headline: r.headline,
+        kick_check_habit: r.state === 'clinical' ? 'Something to check with their doctor first' : (first.title || ''),
+        kick_check_why: r.state === 'clinical' ? 'You mentioned a symptom that needs a doctor’s advice before any change to food, drinks or training.' : (first.why || ''),
+        kick_check_next: r.next,
+        kick_check_notice: r.notice,
+        kick_check_link: r.state === 'clinical' || sumAnswers.condition === 'yes' || sumAnswers.condition === 'unsure' ? location.origin + BASE : location.origin + BASE + '?' + KC.toQuery(sumAnswers)
+      };
+      $('emBtn').disabled = true; msg.textContent = 'Sending…';
+      fetch('https://api.convertkit.com/v3/forms/' + KIT_FORM_ID + '/subscribe', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ api_key: '9JSd-76ZSveD4nbFfGu8ow', email: em, fields: fields })
+      }).then(function (res) {
+        if (!res.ok) throw new Error('bad');
+        emSent[em.toLowerCase()] = true;
+        msg.textContent = 'Done. Your summary is on its way to ' + em + '. It usually arrives within a few minutes. If you have asked before, check that earlier email too.';
+        track('check_email', { source: 'summary' });
+      }).catch(function () {
+        msg.textContent = "That didn't go through, so no email was sent. Your summary is still here on the page. Please try again in a moment, or print it.";
+        track('check_email_error', {});
+      }).then(function () { $('emBtn').disabled = false; });
+    });
+
+    // ---- home: example + welcome back ----
+    function renderCheckExample() {
+      var ex = { concern: 'energy_out', age: 11, sport: 'soccer', setting: 'tournament', length: 'mid', lastAte: 'over4', ateWhat: 'snack', drinkRoutine: 'usually', drinkAccess: 'usually', sleep: '9to10', days: '3to4', flags: ['none'], condition: 'no', food: ['packed', 'concession'] };
+      $('exSummary').innerHTML = '<div class="ex-sum">' + sumHTML(ex, { example: true }).html + '</div>';
+    }
+    function paintCheckBack() {
+      var c = state.check, has = !!(c && c.done && c.a && c.a.concern);
+      $('checkBack').hidden = !has;
+      if (has) $('checkBackText').textContent = 'Your last habits summary' + (c.a.age && c.a.sport ? ' (age ' + c.a.age + ', ' + KickSports.get(c.a.sport).name + ')' : '') + ' is saved in this browser.';
+      if (EMAIL_LIVE) $('heroNote').textContent = 'Free check. Your summary shows right on the page, and you can get an emailed copy. No payment needed.';
+    }
+
+    // =====================================================================
     // INIT
     // =====================================================================
-    renderExample();
+    renderCheckExample();
     var params = new URLSearchParams(location.search);
+    // Opened from a habits summary link (no name, flags or conditions in it)
+    var cq = KC.fromQuery(params);
+    if (cq) { sumAnswers = cq; track('check_link_open', {}); cShowSummary(true); return; }
 
     // Back from Stripe: /?unlocked=true (Stripe may add session_id)
     if (params.get('unlocked') === 'true') {
@@ -1237,6 +1657,13 @@
       shared = sh;
       track('plan_share_open', { sport: sh.sport, plan_type: sh.plan });
       openPlan(true);
+      return;
+    }
+    // Started from the habits-check invite on a guide page
+    if (params.get('check') === '1') {
+      history.replaceState({}, document.title, location.pathname);
+      track('check_start', { cta: 'guide', entry: 'general' });
+      show('home-view'); cStep(1);
       return;
     }
     // Started from the quiz box on a guide page
