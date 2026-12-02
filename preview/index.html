@@ -1529,6 +1529,8 @@
       if (s.kc === 'sum') { if (state.check && state.check.done) { sumAnswers = state.check.a; cShowSummary(false, true); } else goHome(''); return; }
       if (typeof s.kc === 'number') { cStep(s.kc, true); return; }
       if (s.kp) { goStep(state.sport ? 2 : 1); return; }
+      var lq = KC.fromQuery(new URLSearchParams(location.search));
+      if (lq) { sumAnswers = lq; cShowSummary(true, true); return; }
       if (!$('check-view').hidden || !$('summary-view').hidden) goHome('');
     });
 
