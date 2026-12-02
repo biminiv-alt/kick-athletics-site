@@ -564,8 +564,8 @@
 
     <div class="plan-actions no-print">
       <button type="button" class="btn btn-ghost btn-small" id="cPrint">Print</button>
-      <button type="button" class="btn btn-ghost btn-small" data-cedit>Edit answers</button>
-      <button type="button" class="linkbtn" data-creset>Start over</button>
+      <button type="button" class="btn btn-ghost btn-small" data-cedit id="cEditBtn">Edit answers</button>
+      <button type="button" class="linkbtn" data-creset id="cResetBtn">Start over</button>
     </div>
   </main>
 
@@ -1576,6 +1576,7 @@
       $('cLinkNote').hidden = !fromLink;
       $('emailBlock').hidden = !(EMAIL_LIVE && !fromLink);
       $('fbBlock').hidden = !!fromLink;
+      $('cEditBtn').hidden = !!fromLink; $('cResetBtn').hidden = !!fromLink;
       [].forEach.call(document.querySelectorAll('[data-fb]'), function (x) { x.setAttribute('aria-pressed', 'false'); });
       $('fbThanks').hidden = true;
       $('emMsg').textContent = "We'll email only your summary, the follow-up, and occasional tips for sports parents. Your child's name is never asked for.";

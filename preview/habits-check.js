@@ -267,8 +267,8 @@
     var who = [];
     if (a.age) who.push('Age ' + a.age);
     if (T && a.sport) who.push(T.name);
-    if (a.setting) who.push(a.setting === 'game' && T ? cap(T.terms.day) : label('setting', a.setting));
-    if (a.length && a.length !== 'unsure') who.push(label('length', a.length).toLowerCase() + ' sessions');
+    if (a.setting) who.push(a.setting === 'game' && T ? cap(T.terms.day) : (a.setting === 'practice' ? 'Practice or training' : label('setting', a.setting)));
+    if (a.length && a.length !== 'unsure') who.push('sessions ' + ({ short: 'under 1 hour', mid: 'of 1 to 2 hours', long: 'over 2 hours' }[a.length] || ''));
     if (who.length) rows.push(['Athlete', who.join(', ')]);
     if (a.lastAte || a.ateWhat) rows.push(['Food before', [a.lastAte ? (a.lastAte === 'unsure' ? 'Timing not sure' : label('lastAte', a.lastAte)) : '', a.ateWhat ? (a.ateWhat === 'unsure' ? 'what: not sure' : label('ateWhat', a.ateWhat).toLowerCase()) : ''].filter(Boolean).join(', ')]);
     if (a.drinkRoutine || a.drinkAccess) rows.push(['Drinks', [a.drinkRoutine ? 'Drinking routine: ' + label('drinkRoutine', a.drinkRoutine).toLowerCase() : '', a.drinkAccess ? 'drinks and breaks available: ' + label('drinkAccess', a.drinkAccess).toLowerCase() : ''].filter(Boolean).join('; ')]);
