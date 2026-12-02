@@ -549,7 +549,7 @@
         <input type="email" id="emInput" placeholder="Your email" autocomplete="email" required />
         <button type="submit" class="btn btn-primary" id="emBtn">Get my free summary</button>
       </form>
-      <p class="fine" id="emMsg">We'll email only your summary, the follow-up, and occasional tips for sports parents. Your child's name is never asked for.</p>
+      <p class="fine" id="emMsg">We'll email only your summary and that one follow-up. Your child's name is never asked for.</p>
     </section>
 
     <section class="sum-block no-print" id="fbBlock" aria-labelledby="fbH">
@@ -1579,7 +1579,7 @@
       $('cEditBtn').hidden = !!fromLink; $('cResetBtn').hidden = !!fromLink;
       [].forEach.call(document.querySelectorAll('[data-fb]'), function (x) { x.setAttribute('aria-pressed', 'false'); });
       $('fbThanks').hidden = true;
-      $('emMsg').textContent = "We'll email only your summary, the follow-up, and occasional tips for sports parents. Your child's name is never asked for.";
+      $('emMsg').textContent = "We'll email only your summary and that one follow-up. Your child's name is never asked for.";
       show('summary-view');
       if (!fromPop && !fromLink) { try { history.pushState({ kc: 'sum' }, '', location.pathname); } catch (e) {} }
       window.scrollTo(0, 0);
