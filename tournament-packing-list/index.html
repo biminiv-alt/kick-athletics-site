@@ -213,6 +213,9 @@
     .quiz-cta p { font-size: 10pt; margin: 0; }
   }
 </style>
+<link rel="icon" type="image/png" href="/favicon.png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<style>[hidden]{display:none !important}</style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1039362762480125');
@@ -220,15 +223,13 @@ fbq('track', 'PageView');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HWE08FHRDH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HWE08FHRDH');</script>
-<link rel="icon" type="image/png" href="/favicon.png"/>
-<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 </head>
 
 <body>
 <header>
   <div class="nav">
     <a href="/" style="text-decoration:none;"><div class="brand"><img class="brand-mark" src="/kick-mark-64.png" alt="" width="30" height="30">Kick Athletics</div></a>
-    <a href="/" class="nav-cta" data-cta="nav">Take the free quiz</a>
+    <a href="/?check=1" class="nav-cta" data-cta="nav">Free habits check</a>
   </div>
 </header>
 <main>
@@ -242,18 +243,18 @@ fbq('track', 'PageView');
       <form id="pForm" novalidate>
         <div class="field">
           <label for="sport">Sport</label>
-          <select id="sport"><option value="soccer">Soccer</option><option value="basketball">Basketball</option><option value="lacrosse">Lacrosse</option><option value="hockey">Hockey</option><option value="football">Football</option><option value="volleyball">Volleyball</option><option value="baseball">Baseball / softball</option><option value="swim">Swimming</option><option value="track">Track / cross country</option><option value="tennis">Tennis</option><option value="wrestling">Wrestling</option><option value="gymnastics">Gymnastics / cheer / dance</option><option value="other">Other</option></select>
+          <select id="sport"></select>
         </div>
         <div class="field">
-          <span class="flabel">Games that day</span>
+          <span class="flabel" id="gamesLbl">Games that day</span>
           <div class="chips" id="games" role="group"><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" class="on" aria-pressed="true">3</button><button type="button" data-v="4" aria-pressed="false">4</button><button type="button" data-v="5" aria-pressed="false">5+</button></div>
         </div>
         <div class="field">
-          <span class="flabel">Typical gap between games <span class="hint">(end of one to start of the next)</span></span>
+          <span class="flabel" id="gapLbl"><span id="gapTxt">Typical gap between games</span> <span class="hint">(end of one to start of the next)</span></span>
           <div class="chips" id="gap" role="group"><button type="button" data-v="30" aria-pressed="false">Under 45 min</button><button type="button" data-v="60" class="on" aria-pressed="true">About 1 hour</button><button type="button" data-v="105" aria-pressed="false">90 min to 2 hours</button><button type="button" data-v="150" aria-pressed="false">2 hours or more</button></div>
         </div>
         <div class="field">
-          <span class="flabel">First game</span>
+          <span class="flabel" id="startLbl">First game</span>
           <div class="chips" id="start" role="group"><button type="button" data-v="early" aria-pressed="false">Before 9 am</button><button type="button" data-v="mid" class="on" aria-pressed="true">9 am to noon</button><button type="button" data-v="late" aria-pressed="false">Afternoon</button></div>
         </div>
         <div class="field">
@@ -321,10 +322,10 @@ fbq('track', 'PageView');
     </div>
 
     <div class="quiz-cta">
-      <h3>The cooler is the easy part. <em>How much</em> they eat is the hard part.</h3>
-      <p>The free 2-minute quiz builds your athlete's own carb, protein and fluid targets for tournament days, from their sport, age, weight and schedule.</p>
-      <a class="go" href="/?utm_source=packing_planner&amp;utm_medium=tool&amp;utm_campaign=packing_planner" data-cta="packing_planner_end">Take the free quiz</a>
-      <p class="print-only" style="margin-top:6pt;">Free 2-minute quiz at kickathletics.com</p>
+      <h3>Want the whole day planned, <em>not just the cooler?</em></h3>
+      <p>The free day plan adds meal timing for home, packed, drive-thru, hotel or snack-bar food, for 19 sports. No sign-up needed.</p>
+      <a class="go" href="/" data-cta="packing_planner_end">Build a free day plan</a>
+      <p class="print-only" style="margin-top:6pt;">Free day plans at kickathletics.com</p>
     </div>
 
     <div data-fuel-signup data-place="packing_planner"></div>
@@ -339,17 +340,20 @@ fbq('track', 'PageView');
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/kick-sports.js"></script>
+<script src="/kick-plan.js"></script>
 <script>
 (function () {
-  var BASE = 'https://kickathletics.com/tournament-packing-list/';
+  var IN_PREVIEW = location.pathname.indexOf('/preview') === 0;
+  var BASE = location.origin + (IN_PREVIEW ? '/preview' : '') + '/tournament-packing-list/';
   var CAMPAIGN = 'packing_planner';
   var SUBJECT = 'Tournament day packing list';
-  var SPORTS = {"soccer": {"name": "Soccer", "i": "high", "w": "out"}, "basketball": {"name": "Basketball", "i": "high", "w": "in"}, "lacrosse": {"name": "Lacrosse", "i": "high", "w": "out"}, "hockey": {"name": "Hockey", "i": "high", "w": "in"}, "football": {"name": "Football", "i": "high", "w": "out"}, "volleyball": {"name": "Volleyball", "i": "mod", "w": "in"}, "baseball": {"name": "Baseball / softball", "i": "low", "w": "out"}, "swim": {"name": "Swimming", "i": "mod", "w": "in"}, "track": {"name": "Track / cross country", "i": "high", "w": "out"}, "tennis": {"name": "Tennis", "i": "high", "w": "out"}, "wrestling": {"name": "Wrestling", "i": "high", "w": "in"}, "gymnastics": {"name": "Gymnastics / cheer / dance", "i": "mod", "w": "in"}, "other": {"name": "Other", "i": "mod", "w": "out"}};
+  var KS = window.KickSports, KP = window.KickPlan;
   var last = null;
 
-  // ---- shared: share / print / tracking ----
   function track(name, params) {
     params = params || {}; params.page_path = location.pathname;
+    if (IN_PREVIEW) { try { console.log('[preview analytics]', name, params); } catch (e) {} return; }
     try { if (window.gtag) gtag('event', name, params); } catch (e) {}
     try { if (window.fbq) fbq('trackCustom', name, params); } catch (e) {}
   }
@@ -382,10 +386,6 @@ fbq('track', 'PageView');
       else { fallbackCopy(url); done(); }
     });
     document.getElementById('printPage').addEventListener('click', function () { track(CAMPAIGN + '_print', {}); window.print(); });
-    document.addEventListener('click', function (e) {
-      var c = e.target.closest && e.target.closest('a[data-cta]');
-      if (c && window.gtag) { try { gtag('event', 'quiz_cta_click', { cta_position: c.getAttribute('data-cta'), page_path: location.pathname }); } catch (err) {} }
-    });
   }
   function chips(id, onChange) {
     var box = document.getElementById(id);
@@ -405,99 +405,61 @@ fbq('track', 'PageView');
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  ['games', 'gap', 'start', 'wx', 'kids'].forEach(function (id) { chips(id); });
+  // Sport list comes from the shared config (same 19 sports as the quiz)
+  var sel = document.getElementById('sport');
+  sel.innerHTML = KS.list.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join('');
+
+  function labels() {
+    var sp = KS.get(sel.value), T = sp.terms, golf = sp.t === 'round';
+    document.getElementById('gamesLbl').textContent = T.count;
+    document.getElementById('gamesLbl').parentNode.hidden = golf;
+    document.getElementById('gapTxt').textContent = T.gap || 'Typical gap';
+    document.getElementById('gapTxt').closest('.field').hidden = golf || parseInt(chipVal('games'), 10) < 2;
+    document.getElementById('startLbl').textContent = T.start;
+  }
+  ['gap', 'start', 'wx', 'kids'].forEach(function (id) { chips(id); });
+  chips('games', labels);
   var wxTouched = false;
   document.getElementById('wx').addEventListener('click', function () { wxTouched = true; });
-  document.getElementById('sport').addEventListener('change', function () {
-    if (!wxTouched) setChip('wx', SPORTS[this.value].w === 'in' ? 'in' : 'cool');
+  sel.addEventListener('change', function () {
+    if (!wxTouched) setChip('wx', KS.get(this.value).w === 'in' ? 'in' : 'cool');
+    labels();
   });
 
-  function gapPlan(g) {
-    if (g < 45) return { t: 'Water, then a quick, light carb', d: 'Orange slices, half a banana, a handful of pretzels or an applesauce pouch. Nothing heavy.' };
-    if (g < 90) return { t: 'Small snack right after the game', d: 'A granola bar or half a bagel, plus fruit and water. Sip water until warmups.' };
-    if (g < 120) return { t: 'Snack now, more if they are still hungry', d: 'Half a sandwich or a bagel, fruit and a cheese stick. Finish eating at least 60 minutes before the next game.' };
-    return { t: 'Real mini meal right away', d: 'A turkey sandwich or a wrap, fruit, and milk or yogurt. Eat in the first 30 minutes after the game, then water only.' };
-  }
-
   function build(o) {
-    var s = SPORTS[o.sport] || SPORTS.other, games = o.games, gap = o.gap, kids = o.kids, hot = o.wx === 'hot';
-    var gaps = Math.max(0, games - 1);
-    var timeline = [];
-    var bfast = { early: 'Wake-up', mid: '2 to 3 hrs before', late: 'Breakfast' }[o.start];
-    if (o.start === 'early') {
-      timeline.push({ w: 'Night before', t: 'Carb-heavy dinner and a full water bottle', d: 'Pasta, rice or potatoes with a lean protein. Pack the cooler tonight so the morning is calm.' });
-      timeline.push({ w: bfast, t: 'Light breakfast, even if it is early', d: 'A banana and toast or a bagel, plus water. Small is fine when the game is soon.' });
-    } else {
-      timeline.push({ w: bfast, t: 'Real breakfast at home', d: 'Oatmeal, eggs and toast, or a bagel with peanut butter and fruit. Finish it 2 to 3 hours before game 1, with a full glass of water.' });
-      if (o.start === 'late') timeline.push({ w: 'Lunch', t: 'Light lunch 2 to 3 hours before game 1', d: 'Turkey sandwich or pasta, fruit and water. Skip anything greasy.' });
-    }
-    timeline.push({ w: '30 min before', t: 'Top-off snack and sips of water', d: 'Half a banana or a few pretzels if they are hungry. A few sips, not a whole bottle.' });
-    for (var i = 1; i <= games; i++) {
-      var during = hot ? 'Water at every break. Sports drink for the second half.' : 'Water at every break.';
-      timeline.push({ w: 'Game ' + i + (o.gamesLabel && i === games ? '+' : ''), t: during, d: hot ? 'Keep bottles in the shade and the cooler closed.' : 'A few big sips every 15 to 20 minutes.' });
-      if (i < games) { var g = gapPlan(gap); timeline.push({ w: 'Gap ' + i, t: g.t, d: g.d }); }
-    }
-    timeline.push({ w: 'After last game', t: 'Carbs plus protein within an hour', d: 'Chocolate milk and a sandwich, or yogurt and a bagel. Then a normal dinner.' });
-
-    // ---- food quantities (per athlete, times kids, plus extras) ----
-    var q = function (n) { return Math.max(1, Math.ceil(n)); };
-    var waterBottles = q((games + 1 + (hot ? 1 : 0)) * kids);
-    var food = [];
-    food.push([waterBottles, '20 oz water bottles, full (one frozen if it is hot)']);
-    var sd = (games >= 3 || hot || (games >= 2 && s.i === 'high')) ? q((hot ? Math.max(1, games - 1) : Math.max(1, Math.floor(games / 2))) * kids) : 0;
-    if (sd) food.push([sd, 'sports drinks (12 to 20 oz), for the second half of later games']);
-    var shortGaps = gap < 90 ? gaps : 0, longGaps = gap >= 90 ? gaps : 0;
-    var fruit = q((games + 1) * kids + 1);
-    food.push([fruit, 'pieces of easy fruit: bananas, clementines, or a bag of orange slices or grapes']);
-    var carbs = q((Math.max(1, shortGaps) + 1) * kids + 1);
-    food.push([carbs, 'quick carbs: small pretzel bags, nut-free granola bars, fig bars or crackers']);
-    if (gaps > 0 && gap < 45) food.push([q(gaps * kids), 'applesauce or fruit pouches for the short gaps']);
-    if (gap >= 60 && gap < 120 && gaps > 0) food.push([q(Math.min(gaps, 2) * kids), 'plain bagels or bread rolls']);
-    if (longGaps > 0) food.push([q(Math.min(longGaps, 2) * kids), 'turkey or ham sandwiches or wraps, on ice']);
-    food.push([q((longGaps > 0 ? 2 : 1) * kids), 'cheese sticks or yogurt tubes, on ice']);
-    food.push([q(kids), 'chocolate milks (8 oz), on ice, for after the last game']);
-    if (games >= 3 || hot) food.push([1, 'bag of salty pretzels or crackers to share, for the salt']);
-
-    var gear = [];
-    gear.push([1, 'Cooler with ' + (games >= 3 || hot ? '2 to 3' : '1 to 2') + ' ice packs']);
-    gear.push([1, 'Zip bag of wipes and hand sanitizer']);
-    gear.push([1, 'Trash bag']);
-    gear.push([1, 'Roll of paper towels or napkins']);
-    if (o.wx !== 'in') { gear.push([1, 'Sunscreen and a hat']); gear.push([1, 'Folding chair or blanket']); }
-    if (hot) gear.push([1, 'Wet towel or cooling towel, in the cooler']);
-    if (o.wx === 'in' || o.sport === 'hockey' || o.sport === 'swim') gear.push([1, 'Warm layer for between games']);
-    if (o.sport === 'swim') gear.push([1, 'Extra dry towel and a change of clothes']);
-    gear.push([1, 'Phone charger or battery pack']);
-    gear.push([1, 'Spare socks and a change of shirt']);
-    return { timeline: timeline, food: food, gear: gear, s: s, o: o, waterBottles: waterBottles };
+    var res = KP.build({ sport: o.sport, plan: o.games > 1 ? 'tournament' : 'game', count: o.games, gap: o.gap, band: o.start, wx: o.wx, kids: o.kids, food: [] });
+    res.o = o;
+    return res;
   }
-
   function li(items, prefix) {
     return items.map(function (it, i) {
-      var id = prefix + i;
-      return '<li><input type="checkbox" id="' + id + '"/><label for="' + id + '"><span class="qty">' + (prefix === 'g' ? '' : it[0] + ' ') + '</span>' + esc(it[1]) + '</label></li>';
+      var id = prefix + i, arr = Array.isArray(it);
+      return '<li><input type="checkbox" id="' + id + '"/><label for="' + id + '"><span class="qty">' + (arr && prefix !== 'g' ? it[0] + ' ' : '') + '</span>' + esc(arr ? it[1] : it) + '</label></li>';
     }).join('');
   }
-
+  function headline(res) {
+    var o = res.o, T = res.terms;
+    if (res.sport.t === 'round') return res.sport.name + ', one round';
+    return res.sport.name + ', ' + o.games + (o.gamesLabel ? '+' : '') + ' ' + (o.games === 1 ? T.unit : T.units);
+  }
   function show(res) {
     last = res;
     var o = res.o, g = o.games;
-    document.getElementById('rHead').textContent = res.s.name + ', ' + g + (o.gamesLabel ? '+' : '') + (g === 1 ? ' game' : ' games');
+    document.getElementById('rHead').textContent = headline(res);
     var gapTxt = { 30: 'under 45 minutes', 60: 'about an hour', 105: '90 minutes to 2 hours', 150: '2 hours or more' }[o.gap];
     var wxTxt = { 'in': 'indoors', cool: 'outside', hot: 'outside in the heat' }[o.wx];
-    document.getElementById('rSub').textContent = (g > 1 ? 'Gaps of ' + gapTxt + ', ' : '') + wxTxt + ', packing for ' + o.kids + (o.kids === 1 ? ' athlete' : ' athletes') + '. Tick items off as you pack.';
-    document.getElementById('printTitle').textContent = 'Tournament day plan: ' + res.s.name + ', ' + g + (g === 1 ? ' game' : ' games');
+    document.getElementById('rSub').textContent = (g > 1 && res.sport.t !== 'round' ? 'Gaps of ' + gapTxt + ', ' : '') + wxTxt + ', packing for ' + o.kids + (o.kids === 1 ? ' athlete' : ' athletes') + '. Tick items off as you pack.';
+    document.getElementById('printTitle').textContent = 'Packing list: ' + headline(res);
     document.getElementById('rTime').innerHTML = res.timeline.map(function (t) {
-      return '<li><div class="when">' + esc(t.w) + '</div><div class="what"><strong>' + esc(t.t) + '</strong><span>' + esc(t.d) + '</span></div></li>';
+      return '<li><div class="when">' + esc(t.when) + '</div><div class="what"><strong>' + esc(t.title) + '</strong><span>' + esc(t.detail || '') + '</span></div></li>';
     }).join('');
     document.getElementById('rFood').innerHTML = li(res.food, 'f');
     document.getElementById('rGear').innerHTML = li(res.gear, 'g');
     var el = document.getElementById('pResult'); el.classList.add('show'); return el;
   }
-
   function readForm() {
     var gv = chipVal('games');
-    return { sport: document.getElementById('sport').value, games: parseInt(gv, 10), gamesLabel: gv === '5', gap: parseInt(chipVal('gap'), 10), start: chipVal('start'), wx: chipVal('wx'), kids: parseInt(chipVal('kids'), 10) };
+    return { sport: sel.value, games: parseInt(gv, 10), gamesLabel: gv === '5', gap: parseInt(chipVal('gap'), 10), start: chipVal('start'), wx: chipVal('wx'), kids: parseInt(chipVal('kids'), 10) };
   }
   function currentQuery() {
     if (!last) return '';
@@ -506,7 +468,7 @@ fbq('track', 'PageView');
   }
   function shareMsg() {
     if (!last) return 'Free tournament day packing list for sports parents:';
-    return 'Tournament day packing list for ' + last.s.name.toLowerCase() + ' (' + last.o.games + (last.o.gamesLabel ? '+' : '') + ' games): what to pack and when to eat between games.';
+    return 'Packing list for ' + headline(last).toLowerCase() + ': what to pack and when to eat.';
   }
 
   document.getElementById('pForm').addEventListener('submit', function (e) {
@@ -517,17 +479,23 @@ fbq('track', 'PageView');
     track('packing_plan', { sport: o.sport, games: o.games, gap: o.gap, weather: o.wx });
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('a[data-cta]');
+    if (c) track('quiz_cta_click', { cta_position: c.getAttribute('data-cta') });
+  });
 
   var p = new URLSearchParams(location.search);
+  if (p.get('s')) sel.value = KS.normalize(p.get('s')) || 'soccer';
   if (p.get('g')) {
-    if (SPORTS[p.get('s')]) document.getElementById('sport').value = p.get('s');
     setChip('games', String(Math.min(5, parseInt(p.get('g'), 10) || 3)));
     if (p.get('gap')) setChip('gap', p.get('gap'));
     if (p.get('st')) setChip('start', p.get('st'));
     if (p.get('wx') && setChip('wx', p.get('wx'))) wxTouched = true;
     if (p.get('k')) setChip('kids', p.get('k'));
+    labels();
     show(build(readForm()));
   }
+  labels();
   wireShare();
 })();
 </script>
