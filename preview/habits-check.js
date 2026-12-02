@@ -89,7 +89,7 @@
     long_gap: {
       inputs: ['lastAte', 'ateWhat', 'age', 'length'], applies: function (a, band) { return !lightYoung(a, band) && (a.lastAte === 'over4' || (a.lastAte === '3to4' && (a.ateWhat === 'snack' || a.ateWhat === 'little'))); },
       title: 'A long gap between food and the session',
-      why: function (a) { return 'You said they usually last eat ' + label('lastAte', a.lastAte).toLowerCase() + ' ' + sessionWord(a) + (a.ateWhat === 'little' ? ', and that it is very little' : a.ateWhat === 'snack' ? ', and that it is a snack' : '') + '. A long stretch without much food is a reasonable place to start. It does not show that food is the cause of what you are noticing.'; },
+      why: function (a) { return 'You said they usually last eat ' + label('lastAte', a.lastAte).toLowerCase() + ' ' + sessionWord(a) + (a.ateWhat === 'little' ? ', and that it is very little' : a.ateWhat === 'snack' ? ', and that it is a snack' : '') + '. A long stretch without eating before activity is a reasonable place to start. It does not show that food is the cause of what you are noticing.'; },
       action: function (a, band) { return 'Before the next comparable ' + sessionNoun(a) + ', aim for a regular meal about 3 to 4 hours before, mostly carbs with some protein and not too greasy. If school or the schedule makes that hard, add a small, familiar snack closer to the start. ' + sizeLine(band); },
       source: 'aapFood'
     },

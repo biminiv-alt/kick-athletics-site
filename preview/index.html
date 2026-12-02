@@ -1513,6 +1513,7 @@
           state.count = 0; state.done = false; save();
           shared = null; started = true;
           track('quiz_start', { sport: state.sport, source: 'habits_check' });
+          try { history.pushState({ kp: 1 }, '', location.pathname); } catch (err) {}
           goStep(state.sport ? 2 : 1);
         }
         if (kind === 'pass') { e.preventDefault(); track('check_pass_interest', { cta: 'summary' }); goHome('#pricing'); }
@@ -1527,6 +1528,7 @@
       var s = e.state || {};
       if (s.kc === 'sum') { if (state.check && state.check.done) { sumAnswers = state.check.a; cShowSummary(false, true); } else goHome(''); return; }
       if (typeof s.kc === 'number') { cStep(s.kc, true); return; }
+      if (s.kp) { goStep(state.sport ? 2 : 1); return; }
       if (!$('check-view').hidden || !$('summary-view').hidden) goHome('');
     });
 
@@ -1622,7 +1624,7 @@
 
     // ---- home: example + welcome back ----
     function renderCheckExample() {
-      var ex = { concern: 'energy_out', age: 11, sport: 'soccer', setting: 'tournament', length: 'mid', lastAte: 'over4', ateWhat: 'snack', drinkRoutine: 'usually', drinkAccess: 'usually', sleep: '9to10', days: '3to4', flags: ['none'], condition: 'no', food: ['packed', 'concession'] };
+      var ex = { concern: 'energy_out', age: 12, sport: 'soccer', setting: 'practice', length: 'mid', lastAte: 'over4', ateWhat: 'meal', drinkRoutine: 'usually', drinkAccess: 'usually', sleep: '9to10', days: '3to4', flags: ['none'], condition: 'no', food: ['home', 'packed'] };
       $('exSummary').innerHTML = '<div class="ex-sum">' + sumHTML(ex, { example: true }).html + '</div>';
     }
     function paintCheckBack() {
