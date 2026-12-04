@@ -1,0 +1,77 @@
+/* Kick Athletics shared design: one light look, one dark brand header and footer on every page. */
+:root {
+  --k-ink: #0B0F17; --k-ink-2: #161D2A;
+  --k-bg: #FAF7F2; --k-bg-2: #F2EDE5; --k-card: #FFFFFF; --k-line: #E3DBCF;
+  --k-text: #141B26; --k-text-2: #3D4757; --k-muted: #5F6878;
+  --k-amber: #F59E0B; --k-amber-hover: #E58A00; --k-amber-ink: #A4520A; --k-amber-soft: rgba(245,158,11,0.14);
+  --k-green: #047857;
+  --k-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+/* variables the guide and tool pages already use */
+body.kx-page {
+  --bg: var(--k-bg); --bg-2: var(--k-bg-2); --ink: var(--k-text); --ink-soft: var(--k-text-2); --ink-mute: var(--k-muted);
+  --accent: var(--k-amber-ink); --accent-soft: #F8C77A; --line: var(--k-line); --card: var(--k-card);
+}
+html { scroll-padding-top: 130px; }
+@media (min-width: 900px) { html { scroll-padding-top: 90px; } }
+body { font-family: var(--k-font) !important; background: var(--k-bg); color: var(--k-text); }
+h1, h2, h3, h4, blockquote, .brand, .qb-title, .quiz-cta h3, .article-card h2, .callout .label { font-family: var(--k-font) !important; }
+main h1, .wrap > h1 { font-weight: 900 !important; letter-spacing: -0.02em; }
+article h2, article h3, .article-card h2 { font-weight: 800 !important; }
+h1 em, h2 em, h3 em { font-style: normal !important; color: var(--k-amber-ink); }
+article blockquote { font-style: normal !important; font-weight: 600; }
+
+/* ---------- header ---------- */
+header.kx-head { position: sticky; top: 0; z-index: 50; background: var(--k-ink); border: 0; border-bottom: 3px solid var(--k-amber); padding: 0; margin: 0; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 2px 10px rgba(11,15,23,0.18); }
+.kx-in { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+.kx-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0 8px; }
+.kx-brand { display: flex; align-items: center; gap: 11px; text-decoration: none !important; color: #fff !important; flex: none; }
+.kx-brand img { width: 40px; height: 40px; border-radius: 10px; display: block; }
+.kx-brand b { display: block; font: 900 18px/1.1 var(--k-font); letter-spacing: 0.6px; color: #fff; }
+.kx-brand small { display: block; font: 500 12px/1.3 var(--k-font); color: #AEB8CA; margin-top: 2px; }
+.kx-cta { display: inline-flex; align-items: center; justify-content: center; background: var(--k-amber); color: var(--k-ink) !important; font: 800 15px/1 var(--k-font); padding: 12px 16px; border-radius: 12px; text-decoration: none !important; white-space: nowrap; border: 0; cursor: pointer; }
+.kx-cta:hover { background: var(--k-amber-hover); }
+.kx-nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 -8px; padding: 0 0 6px; }
+.kx-nav::-webkit-scrollbar { display: none; }
+.kx-nav a { color: #E8EDF5 !important; font: 700 15px/1 var(--k-font); text-decoration: none !important; white-space: nowrap; padding: 12px 10px 13px; border-radius: 8px; border-bottom: 3px solid transparent; }
+.kx-nav a:hover { color: #fff !important; background: rgba(255,255,255,0.07); }
+.kx-nav a.on { color: var(--k-amber) !important; }
+.kx-step { font: 700 12px/1 var(--k-font); color: #AEB8CA; border: 1px solid #2C3850; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+@media (max-width: 420px) { .kx-brand small { display: none; } .kx-cta { padding: 11px 12px; font-size: 14px; } .kx-brand b { font-size: 16px; } }
+@media (min-width: 900px) {
+  .kx-in { display: flex; align-items: center; gap: 24px; }
+  .kx-row { padding: 14px 0; flex: none; }
+  .kx-row .kx-cta, .kx-row .kx-step { display: none; }
+  .kx-nav { flex: 1; justify-content: center; margin: 0; padding: 0; gap: 6px; }
+  .kx-nav a { font-size: 16px; padding: 12px 12px; }
+  .kx-side { display: flex !important; align-items: center; gap: 10px; flex: none; }
+}
+.kx-side { display: none; }
+
+/* ---------- footer ---------- */
+footer.kx-foot { background: var(--k-ink); color: #AEB8CA; border: 0; margin: 48px 0 0; padding: 40px 0 34px; text-align: left; font-size: 14px; }
+.kx-foot .kx-in { display: block; }
+.kx-foot-top { display: grid; gap: 28px; }
+@media (min-width: 760px) { .kx-foot-top { grid-template-columns: 1.4fr 1fr 1fr; } }
+.kx-foot b.kx-name { display: flex; align-items: center; gap: 10px; color: #fff; font: 900 17px/1 var(--k-font); letter-spacing: 0.6px; margin-bottom: 12px; }
+.kx-foot b.kx-name img { width: 34px; height: 34px; border-radius: 9px; }
+.kx-foot p { color: #AEB8CA; font-size: 14px; line-height: 1.55; margin: 0 0 14px; max-width: 440px; }
+.kx-foot h4 { color: #fff; font: 800 13px/1 var(--k-font); letter-spacing: 1.2px; text-transform: uppercase; margin: 0 0 12px; }
+.kx-foot .kx-col a { display: block; color: #D5DCE8 !important; text-decoration: none; padding: 6px 0; font-size: 15px; }
+.kx-foot .kx-col a:hover { color: var(--k-amber) !important; }
+.kx-foot .kx-fine { border-top: 1px solid #222C3D; margin-top: 28px; padding-top: 18px; font-size: 13px; color: #8E99AD; max-width: none; }
+.kx-foot .kx-fine a { color: #D5DCE8 !important; }
+
+/* ---------- shared bits on guide and tool pages ---------- */
+.quiz-cta { background: var(--k-ink) !important; }
+.quiz-cta h3 { color: #fff !important; font-weight: 900 !important; }
+.quiz-cta h3 em { color: var(--k-amber) !important; }
+.quiz-cta p { color: #C9D2E0 !important; }
+.quiz-cta a, .top-cta a, .quiz-box .qb-go, a.qb-go, .nav-cta { background: var(--k-amber) !important; color: var(--k-ink) !important; font-weight: 800 !important; border-radius: 12px !important; }
+.quiz-box { border-top-color: var(--k-amber) !important; }
+.quiz-box .qb-kicker, .kicker, .callout .label, .keep-reading .label, .article-card .cat { color: var(--k-amber-ink) !important; }
+.quiz-box .qb-title { font-weight: 900 !important; font-size: 23px !important; }
+.top-cta { border-left-color: var(--k-amber) !important; }
+.pending { display: inline-block; background: #FEF3C7; color: #92400E; border: 1px dashed #D97706; font: 800 11px/1.2 var(--k-font); letter-spacing: .4px; text-transform: uppercase; padding: 3px 7px; border-radius: 6px; vertical-align: middle; margin-left: 6px; }
+.kx-preview-bar { background: #FEF3C7; color: #78350F; font: 600 13px/1.4 var(--k-font); text-align: center; padding: 7px 12px; }
+@media print { header.kx-head, footer.kx-foot, .kx-preview-bar { display: none !important; } }
