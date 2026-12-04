@@ -76,3 +76,11 @@ footer.kx-foot { background: var(--k-ink); color: #AEB8CA; border: 0; margin: 48
 .pending { display: inline-block; background: #FEF3C7; color: #92400E; border: 1px dashed #D97706; font: 800 11px/1.2 var(--k-font); letter-spacing: .4px; text-transform: uppercase; padding: 3px 7px; border-radius: 6px; vertical-align: middle; margin-left: 6px; }
 .kx-preview-bar { background: #FEF3C7; color: #78350F; font: 600 13px/1.4 var(--k-font); text-align: center; padding: 7px 12px; }
 @media print { header.kx-head, footer.kx-foot, .kx-preview-bar { display: none !important; } }
+
+/* ---------- guide-page habits check invite (replaces the old day-plan quiz box) ---------- */
+.check-invite { display: block; background: #fff; border: 1px solid var(--k-line, #E7E1D6); border-top: 4px solid var(--k-amber); border-radius: 16px; padding: 20px 20px 16px; margin: 22px 0 30px; box-shadow: 0 6px 20px rgba(11,15,23,0.06); }
+.check-invite .qb-kicker { font: 800 12px/1.2 var(--k-font); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+.check-invite .qb-title { line-height: 1.2 !important; margin: 0 0 8px; color: var(--k-ink); }
+.check-invite .qb-sub { font-size: 16px; line-height: 1.5; color: #4A5468; margin: 0 0 14px; }
+.check-invite .qb-go { padding: 14px 18px; font-size: 17px !important; }
+.check-invite .qb-note { font-size: 13px; color: #6B7486; margin: 10px 0 0; text-align: center; }
