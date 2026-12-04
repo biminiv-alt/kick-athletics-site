@@ -1446,6 +1446,7 @@
     }
     function goHome(hash) {
       show('home-view'); paintHome(); paintCheckBack();
+      if (state.unlocked) [].forEach.call(document.querySelectorAll('[data-checkout]'), function (b) { b.textContent = 'Open my Season Pass'; });
       if (hash) { var el = document.querySelector(hash); if (el) setTimeout(function () { el.scrollIntoView(); }, 0); }
       else window.scrollTo(0, 0);
     }
