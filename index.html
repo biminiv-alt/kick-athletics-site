@@ -1290,6 +1290,12 @@
     }
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-checkout]'); if (!b) return;
+      if (state.unlocked) {
+        e.preventDefault();
+        if (state.done && state.sport && state.plan) { openPlan(false); switchTab('week'); }
+        else { state.count = 0; state.done = false; save(); started = true; try { history.pushState({ kp: 1 }, '', location.pathname); } catch (err) {} goStep(state.sport ? 2 : 1); }
+        return;
+      }
       save();
       track('begin_checkout', { value: 29, currency: 'USD', cta: b.getAttribute('data-checkout') }, function () { location.href = PAYMENT_LINK_URL; });
     });
@@ -1791,6 +1797,7 @@
       else goStep(1);
       return;
     }
+    if (state.unlocked) [].forEach.call(document.querySelectorAll('[data-checkout]'), function (b) { b.textContent = 'Open my Season Pass'; });
     // Season Pass holders with a saved plan go straight to it
     if (state.unlocked && state.done && state.sport && state.plan) { track('plan_return', { sport: state.sport, plan_type: kindOf() }); openPlan(false); return; }
     goHome(location.hash || '');
