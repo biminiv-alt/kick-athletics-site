@@ -30,6 +30,13 @@
     ".fs-err{color:#d14343}" +
     ".fs-done .fs-title{margin-bottom:4px}" +
     ".fs-dl{display:inline-block;margin-top:6px;font-weight:700;color:var(--fs-accent);text-decoration:underline}" +
+    ".fs-next{margin-top:16px;padding-top:14px;border-top:1px solid var(--fs-line)}" +
+    ".fs-next p{font-size:15px;line-height:1.5;color:var(--fs-soft);margin:0 0 12px}" +
+    ".fs-next p b{color:var(--fs-ink)}" +
+    ".fs-next-row{display:flex;gap:8px;flex-wrap:wrap}" +
+    ".fs-next a{flex:1 1 auto;text-align:center;font:700 15px Inter,system-ui,sans-serif;padding:12px 16px;border-radius:10px;text-decoration:none}" +
+    ".fs-next a.fs-pass{background:var(--fs-accent);color:var(--fs-btn-ink)}" +
+    ".fs-next a.fs-chk{border:1px solid var(--fs-line);color:var(--fs-ink)}" +
     "@media (max-width:560px){.fs-card{flex-direction:column;align-items:flex-start;padding:22px 18px}.fs-thumb{display:none}.fs-form button{flex:1 1 100%}}";
 
   function addCss() {
@@ -46,7 +53,16 @@
       '<div class="fs-kicker">' + (sent ? "It's on the way" : "You already have it") + '</div>' +
       '<div class="fs-title">' + (sent ? "Check your inbox for the Fuel Plan." : "Your Tournament Day Fuel Plan") + '</div>' +
       '<div class="fs-sub" style="margin:0">' + (sent ? "It should land in a minute or two. Want it right now?" : "Print it the night before and stick it on the fridge.") +
-      '<br><a class="fs-dl" href="' + PDF_URL + '" target="_blank" rel="noopener" data-fs-download>Download the PDF</a></div>';
+      '<br><a class="fs-dl" href="' + PDF_URL + '" target="_blank" rel="noopener" data-fs-download>Download the PDF</a></div>' +
+      // Next step after the PDF (added Dec 7 2026): the plan covers game day,
+      // the Season Pass plans the week. Clicks are counted as fuel_next_click.
+      '<div class="fs-next">' +
+        '<p><b>This plan covers game day.</b> The $29 Season Pass plans the whole week around your athlete: a 7-day meal plan for practice, game and recovery days, shopping lists and daily food and fluid ranges. One time, no subscription, 14-day money-back promise.</p>' +
+        '<div class="fs-next-row">' +
+          '<a class="fs-pass" href="/#season-pass" data-fs-next="season_pass">See the Season Pass</a>' +
+          '<a class="fs-chk" href="/?check=1" data-fs-next="habits_check">Take the free habits check</a>' +
+        '</div>' +
+      '</div>';
   }
   function render(el) {
     var place = el.getAttribute("data-place") || "page";
@@ -95,6 +111,13 @@
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[data-fs-download]");
       if (a) { try { if (window.gtag) gtag("event", "file_download", { file_name: "tournament-day-fuel-plan.pdf", link_url: a.href }); } catch (err) {} }
+      var n = e.target.closest && e.target.closest("a[data-fs-next]");
+      if (n && window.gtag) {
+        var href = n.href, go = function () { location.href = href; }, gone = false;
+        e.preventDefault();
+        try { gtag("event", "fuel_next_click", { cta: n.getAttribute("data-fs-next"), page_path: location.pathname, transport_type: "beacon", event_callback: function () { if (!gone) { gone = true; go(); } } }); } catch (err) { gone = true; go(); }
+        setTimeout(function () { if (!gone) { gone = true; go(); } }, 700);
+      }
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
