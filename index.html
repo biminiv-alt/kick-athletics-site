@@ -1786,9 +1786,15 @@
     }
     // Started from the habits-check invite on a guide page
     if (params.get('check') === '1') {
+      // A guide can pass the concern it is about (skips question 1) and its own slug (so starts can be counted per guide)
+      var gConcern = params.get('concern') || '';
+      var gOk = { energy_out: 1, varies: 1, eating_hard: 1, playing_time: 1 };
+      var gFrom = (params.get('from') || '').replace(/[^a-z0-9-]/g, '').slice(0, 80);
+      var gPos = (params.get('pos') || '').replace(/[^a-z_]/g, '').slice(0, 20);
       history.replaceState({}, document.title, location.pathname);
-      track('check_start', { cta: 'guide', entry: 'general' });
-      show('home-view'); cStep(1);
+      if (gOk[gConcern]) { ca().concern = gConcern; save(); }
+      track('check_start', { cta: 'guide' + (gPos ? '_' + gPos : ''), entry: gOk[gConcern] ? 'situation' : 'general', guide: gFrom || undefined });
+      show('home-view'); cStep(gOk[gConcern] ? 2 : 1);
       return;
     }
     // Started from the quiz box on a guide page
