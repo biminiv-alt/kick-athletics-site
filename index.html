@@ -881,7 +881,11 @@
     window.gtag = function () { dataLayer.push(arguments); };
     if (!IS_PREVIEW) {
       var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(g);
-      gtag('js', new Date()); gtag('config', GA_ID);
+      gtag('js', new Date());
+      // Pin the landing address now: links like /?check=1 rewrite the URL before gtag.js loads, which dropped utm_ tags.
+      // Only utm_ tags are kept, so no summary answers or checkout ids are sent.
+      var gaLoc = (function () { try { var q = new URLSearchParams(location.search), k = new URLSearchParams(); ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (n) { if (q.get(n)) k.set(n, q.get(n)); }); var s = k.toString(); return location.origin + location.pathname + (s ? '?' + s : ''); } catch (e) { return undefined; } })();
+      gtag('config', GA_ID, gaLoc ? { page_location: gaLoc } : {});
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', META_PIXEL_ID); fbq('track', 'PageView');
     }
