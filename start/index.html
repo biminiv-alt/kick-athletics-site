@@ -1259,6 +1259,7 @@
     // =====================================================================
     // SEASON PASS CONTENT (same daily-range formula as before; unchanged)
     // =====================================================================
+    function rng(v, step) { return (Math.round(v * 0.9 / step) * step) + '&ndash;' + (Math.round(v * 1.1 / step) * step); }
     function calculateTargets(weightLbs, age, schedule) {
       var lbs = Math.max(45, Math.min(260, Number(weightLbs) || 105));
       var weightKg = lbs / 2.20462;
@@ -1306,11 +1307,12 @@
       var t = hasAW ? calculateTargets(state.weightLbs, state.age, state.plan === 'tournament' ? 'Tournament' : '') : null;
       var days = state.plan === 'practice' ? PRACTICE_DAYS : MEAL_DAYS;
       var day = days[state.selectedDay] || days[0];
-      var notes = (state.food || []).map(function (f) { return FOOD_NOTES[f]; }).filter(Boolean);
+      var picked = (state.food || []).filter(function (f) { return FOOD_NOTES[f]; });
+      var notes = picked.concat(Object.keys(FOOD_NOTES).filter(function (f) { return picked.indexOf(f) < 0; })).map(function (f) { return FOOD_NOTES[f]; });
       el.innerHTML =
         '<div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><b>Estimated daily ranges</b><span class="badge-on">Season Pass</span></div>' +
         (hasAW
-          ? '<div class="macro-grid"><div class="macro-box"><div class="macro-val">' + t.carbs + 'g</div><div class="macro-lbl">Carbs / day</div></div><div class="macro-box"><div class="macro-val">' + t.protein + 'g</div><div class="macro-lbl">Protein / day</div></div><div class="macro-box"><div class="macro-val">' + t.fluidsOz + 'oz</div><div class="macro-lbl">Fluids / day</div></div></div>' +
+          ? '<div class="macro-grid"><div class="macro-box"><div class="macro-val">' + rng(t.carbs, 5) + 'g</div><div class="macro-lbl">Carbs / day</div></div><div class="macro-box"><div class="macro-val">' + rng(t.protein, 5) + 'g</div><div class="macro-lbl">Protein / day</div></div><div class="macro-box"><div class="macro-val">' + rng(t.fluidsOz, 2) + 'oz</div><div class="macro-lbl">Fluids / day</div></div></div>' +
             '<p class="context" style="margin:10px 0 0;font-size:12px">From age ' + esc(state.age) + ' and ' + esc(state.weightLbs) + ' lb, for a ' + (state.plan === 'tournament' ? 'tournament' : 'regular') + ' day. <button type="button" class="linkbtn" id="editAW">Change</button></p>'
           : '') +
         '<div id="awForm"' + (hasAW ? ' hidden' : '') + '><p class="context" style="margin-bottom:10px">Growing athletes need food for everyday life as well as activity. Add age and weight to see general daily ranges.</p>' +
@@ -1320,7 +1322,7 @@
           '<button type="button" class="btn btn-primary btn-small btn-block" id="awSave">Show daily ranges</button></div>' +
         '<details class="assume" style="margin-top:12px"><summary>How these ranges are estimated</summary><ul>' +
           '<li>Inputs: weight, age and type of day. Ages 7 to 19, weight 45 to 260 lb.</li>' +
-          '<li>Carbs: about 5.5 g per kg of body weight a day, or 6.2 g on tournament days. Protein: about 1.4 g per kg (1.55 g from age 14). Fluids: about 0.65 oz per lb a day, or 0.75 oz on tournament days.</li>' +
+          '<li>Carbs: about 5.5 g per kg of body weight a day, or 6.2 g on tournament days. Protein: about 1.4 g per kg (1.55 g from age 14). Fluids: about 0.65 oz per lb a day, or 0.75 oz on tournament days. Each range runs about 10 percent either side of that figure.</li>' +
           '<li>These are rough planning ranges, not targets to hit exactly, and never a reason to restrict food. Growth, appetite and activity vary. They have not been reviewed by a registered dietitian. If you have concerns about eating or weight, talk to your athlete\'s doctor.</li>' +
         '</ul></details></div>' +
         (FOCUS_TIPS[state.focus] ? '<div class="tipcard" style="margin:0 0 12px">' + esc(FOCUS_TIPS[state.focus]) + '</div>' : '') +
@@ -1636,7 +1638,7 @@
         if (a.setting === 'tournament' || a.setting === 'game') easy += '<a class="tool-link" href="/tournament-packing-list/" data-ctool="packing"><b>Packing planner</b><span>A cooler checklist with amounts for your number of ' + esc(T.terms.units) + '.</span></a>';
         if (drinkFinding) easy += '<a class="tool-link" href="/hydration-calculator/" data-ctool="hydration"><b>Hydration calculator</b><span>Water amounts for game day. It asks for weight and age.</span></a>';
         h += '<section class="sum-block no-print"><h2>Make it easy</h2><div class="sum-easy">' + easy + '</div>' +
-          (state.unlocked ? '<p class="fine" style="margin-top:10px">Your Season Pass is active in this browser. Open the day plan for the full weekend plans and shopping lists.</p>'
+          (state.unlocked ? '<p class="fine" style="margin-top:10px">Your Season Pass is active in this browser. Open the day plan for the 7-day meal plan and shopping lists.</p>'
             : '') + '</section>' + (state.unlocked ? '' : '<section class="sum-block sum-offer no-print"><span class="tag">Next step, if you want it</span><h2>Want the whole week planned?</h2>' +
             '<p>The Season Pass turns today\'s next step into a ready week: a 7-day meal plan for practice, game and recovery days, shopping lists for your store, and daily ranges for your athlete\'s age and weight.</p>' +
             '<div class="sum-price"><b>$29</b><span>one time · no subscription</span></div>' +
